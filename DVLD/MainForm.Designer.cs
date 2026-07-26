@@ -28,27 +28,18 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.panel1 = new System.Windows.Forms.Panel();
             this.menuMain = new System.Windows.Forms.MenuStrip();
             this.menuApplications = new System.Windows.Forms.ToolStripMenuItem();
             this.asdfsadfsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.asdfasdfToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.vehicleLicenseServicesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.manageApplicatonToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuPeople = new System.Windows.Forms.ToolStripMenuItem();
             this.menuDrivers = new System.Windows.Forms.ToolStripMenuItem();
             this.menuUsers = new System.Windows.Forms.ToolStripMenuItem();
             this.menuAccountSettings = new System.Windows.Forms.ToolStripMenuItem();
-            this.panel1.SuspendLayout();
             this.menuMain.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // panel1
-            // 
-            this.panel1.Controls.Add(this.menuMain);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1073, 613);
-            this.panel1.TabIndex = 4;
             // 
             // menuMain
             // 
@@ -72,7 +63,9 @@
             // 
             this.menuApplications.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.asdfsadfsToolStripMenuItem,
-            this.asdfasdfToolStripMenuItem});
+            this.asdfasdfToolStripMenuItem,
+            this.vehicleLicenseServicesToolStripMenuItem,
+            this.manageApplicatonToolStripMenuItem});
             this.menuApplications.Font = new System.Drawing.Font("Segoe UI Black", 15.2F, System.Drawing.FontStyle.Bold);
             this.menuApplications.ForeColor = System.Drawing.Color.White;
             this.menuApplications.Image = global::DVLD.Properties.Resources.Applications;
@@ -80,18 +73,37 @@
             this.menuApplications.Name = "menuApplications";
             this.menuApplications.Size = new System.Drawing.Size(255, 68);
             this.menuApplications.Text = "Applications";
+            this.menuApplications.Click += new System.EventHandler(this.menuApplications_Click);
             // 
             // asdfsadfsToolStripMenuItem
             // 
+            this.asdfsadfsToolStripMenuItem.Image = global::DVLD.Properties.Resources.List_32;
             this.asdfsadfsToolStripMenuItem.Name = "asdfsadfsToolStripMenuItem";
-            this.asdfsadfsToolStripMenuItem.Size = new System.Drawing.Size(229, 40);
-            this.asdfsadfsToolStripMenuItem.Text = "asdfsadfs";
+            this.asdfsadfsToolStripMenuItem.Size = new System.Drawing.Size(469, 40);
+            this.asdfsadfsToolStripMenuItem.Text = "List Applications";
+            this.asdfsadfsToolStripMenuItem.Click += new System.EventHandler(this.asdfsadfsToolStripMenuItem_Click);
             // 
             // asdfasdfToolStripMenuItem
             // 
+            this.asdfasdfToolStripMenuItem.Image = global::DVLD.Properties.Resources.Driver_Main;
             this.asdfasdfToolStripMenuItem.Name = "asdfasdfToolStripMenuItem";
-            this.asdfasdfToolStripMenuItem.Size = new System.Drawing.Size(229, 40);
-            this.asdfasdfToolStripMenuItem.Text = "asdfasdf";
+            this.asdfasdfToolStripMenuItem.Size = new System.Drawing.Size(469, 40);
+            this.asdfasdfToolStripMenuItem.Text = "Driving License Applications";
+            this.asdfasdfToolStripMenuItem.Click += new System.EventHandler(this.asdfasdfToolStripMenuItem_Click);
+            // 
+            // vehicleLicenseServicesToolStripMenuItem
+            // 
+            this.vehicleLicenseServicesToolStripMenuItem.Image = global::DVLD.Properties.Resources.Driver_License_48;
+            this.vehicleLicenseServicesToolStripMenuItem.Name = "vehicleLicenseServicesToolStripMenuItem";
+            this.vehicleLicenseServicesToolStripMenuItem.Size = new System.Drawing.Size(469, 40);
+            this.vehicleLicenseServicesToolStripMenuItem.Text = "Vehicle License Services";
+            // 
+            // manageApplicatonToolStripMenuItem
+            // 
+            this.manageApplicatonToolStripMenuItem.Image = global::DVLD.Properties.Resources.Manage_Applications_32;
+            this.manageApplicatonToolStripMenuItem.Name = "manageApplicatonToolStripMenuItem";
+            this.manageApplicatonToolStripMenuItem.Size = new System.Drawing.Size(469, 40);
+            this.manageApplicatonToolStripMenuItem.Text = "Manage Applicaton Types";
             // 
             // menuPeople
             // 
@@ -143,7 +155,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1073, 613);
-            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.menuMain);
             this.DoubleBuffered = true;
             this.IsMdiContainer = true;
             this.MainMenuStrip = this.menuMain;
@@ -151,16 +163,14 @@
             this.Text = "DVLD";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.MainForm_Load);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
             this.menuMain.ResumeLayout(false);
             this.menuMain.PerformLayout();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
         #endregion
-        private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.MenuStrip menuMain;
         private System.Windows.Forms.ToolStripMenuItem menuApplications;
         private System.Windows.Forms.ToolStripMenuItem asdfsadfsToolStripMenuItem;
@@ -169,5 +179,7 @@
         private System.Windows.Forms.ToolStripMenuItem menuDrivers;
         private System.Windows.Forms.ToolStripMenuItem menuUsers;
         private System.Windows.Forms.ToolStripMenuItem menuAccountSettings;
+        private System.Windows.Forms.ToolStripMenuItem vehicleLicenseServicesToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem manageApplicatonToolStripMenuItem;
     }
 }
