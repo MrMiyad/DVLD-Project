@@ -29,11 +29,11 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.usAddEditPersonInfo1 = new DVLD.People.usAddEditPersonInfo();
             this.labTitleAddEditPerson = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
+            this.panel2 = new System.Windows.Forms.Panel();
             this.labPersonID = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
+            this.usAddEditPersonInfo = new DVLD.People.usAddEditPersonInfo();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
@@ -48,26 +48,6 @@
             this.panel1.Size = new System.Drawing.Size(932, 110);
             this.panel1.TabIndex = 1;
             // 
-            // panel2
-            // 
-            this.panel2.BackColor = System.Drawing.Color.White;
-            this.panel2.Controls.Add(this.labPersonID);
-            this.panel2.Controls.Add(this.label1);
-            this.panel2.Controls.Add(this.usAddEditPersonInfo1);
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel2.Location = new System.Drawing.Point(0, 110);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(932, 467);
-            this.panel2.TabIndex = 2;
-            // 
-            // usAddEditPersonInfo1
-            // 
-            this.usAddEditPersonInfo1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.usAddEditPersonInfo1.Location = new System.Drawing.Point(8, 33);
-            this.usAddEditPersonInfo1.Name = "usAddEditPersonInfo1";
-            this.usAddEditPersonInfo1.Size = new System.Drawing.Size(910, 422);
-            this.usAddEditPersonInfo1.TabIndex = 55;
-            // 
             // labTitleAddEditPerson
             // 
             this.labTitleAddEditPerson.AutoSize = true;
@@ -79,16 +59,17 @@
             this.labTitleAddEditPerson.TabIndex = 2;
             this.labTitleAddEditPerson.Text = "Add/Edit Person";
             // 
-            // label1
+            // panel2
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft PhagsPa", 12F, System.Drawing.FontStyle.Bold);
-            this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.Location = new System.Drawing.Point(12, 3);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(108, 26);
-            this.label1.TabIndex = 3;
-            this.label1.Text = "Person ID:";
+            this.panel2.BackColor = System.Drawing.Color.White;
+            this.panel2.Controls.Add(this.labPersonID);
+            this.panel2.Controls.Add(this.label1);
+            this.panel2.Controls.Add(this.usAddEditPersonInfo);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel2.Location = new System.Drawing.Point(0, 110);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(932, 467);
+            this.panel2.TabIndex = 2;
             // 
             // labPersonID
             // 
@@ -101,6 +82,26 @@
             this.labPersonID.TabIndex = 56;
             this.labPersonID.Text = "N/A";
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft PhagsPa", 12F, System.Drawing.FontStyle.Bold);
+            this.label1.ForeColor = System.Drawing.Color.Black;
+            this.label1.Location = new System.Drawing.Point(12, 3);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(108, 26);
+            this.label1.TabIndex = 3;
+            this.label1.Text = "Person ID:";
+            // 
+            // usAddEditPersonInfo
+            // 
+            this.usAddEditPersonInfo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.usAddEditPersonInfo.Location = new System.Drawing.Point(8, 33);
+            this.usAddEditPersonInfo.Name = "usAddEditPersonInfo";
+            this.usAddEditPersonInfo.Size = new System.Drawing.Size(910, 422);
+            this.usAddEditPersonInfo.TabIndex = 55;
+            this.usAddEditPersonInfo.Load += new System.EventHandler(this.usAddEditPersonInfo1_Load);
+            // 
             // AddEditPersonInfoForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -112,6 +113,7 @@
             this.Name = "AddEditPersonInfoForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "AddEditPersonInfoForm";
+            this.Load += new System.EventHandler(this.AddEditPersonInfoForm_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);
@@ -124,7 +126,7 @@
 
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel panel2;
-        private usAddEditPersonInfo usAddEditPersonInfo1;
+        private usAddEditPersonInfo usAddEditPersonInfo;
         private System.Windows.Forms.Label labTitleAddEditPerson;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label labPersonID;

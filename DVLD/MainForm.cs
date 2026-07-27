@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Runtime.Versioning;
@@ -29,11 +30,12 @@ namespace DVLD
         {
 
         }
-        private ManagePeopleForm frm = new ManagePeopleForm();
+        private Form frm = null;
 
         private void menuPeople_Click(object sender, EventArgs e)
         {
-           
+            if (frm == null || frm.IsDisposed)
+                frm = new ManagePeopleForm();
             frm.MdiParent = this;
             frm.Show();
         }

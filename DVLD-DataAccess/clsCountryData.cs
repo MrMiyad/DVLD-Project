@@ -1,0 +1,89 @@
+﻿using DVLDDataAccessLayer;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DVLDDataAccessLayer
+{
+    public class clsCountryData
+    {
+
+        public static DataTable GetAllCountries()
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = "SELECT * FROM Countries";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            try
+            {
+                connection.Open();
+
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.HasRows)
+
+                {
+                    dt.Load(reader);
+                }
+
+                reader.Close();
+
+
+            }
+
+            catch (Exception)
+            {
+
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return dt;
+        }
+
+        public static bool FindCountryByID(int CountryID, ref string CountryName) 
+        {
+            bool IsFound = false;
+
+            SqlConnection connection =new SqlConnection( clsDataAccessSettings.ConnectionString);
+
+            string quary = "select * from Countries where CountryID = @CountryID";
+        
+            SqlCommand command = new SqlCommand(quary, connection);
+
+            command.Parameters.AddWithValue("CountryID",CountryID);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.Read())
+                {
+                    IsFound = true;
+                    CountryName = (string)reader["CountryName"];
+                }
+
+                reader.Close ();
+            }
+            catch (Exception)
+            {
+                IsFound=false;
+                throw;
+            }
+            finally 
+            {
+                connection.Close() ;
+            }
+            return IsFound;
+        }
+    }
+}

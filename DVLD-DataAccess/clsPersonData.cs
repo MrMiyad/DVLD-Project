@@ -10,13 +10,20 @@ namespace DVLDDataAccessLayer
 {
     public class clsPersonData
     {
-
         public static DataTable GetAllPeople()
         {
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = "SELECT * FROM People";
+            string query = @"SELECT People.PersonID as [Person ID]	,People.NationalNo as [National No] , People.FirstName as [First Name], People.SecondName as [Second Name] , People.ThirdName as [Third Name], People.LastName as [Last Name],
+		Gender = case 
+					when Gendor = 0 then 'Male'
+					when Gendor = 1 then 'Female'
+				END, People.DateOfBirth as [Date of birth], Countries.CountryName as [Country], People.Phone as [Phone], People.Email as [Email]
+FROM     Countries INNER JOIN
+                  People ON Countries.CountryID = People.NationalityCountryID
+				  
+";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -33,7 +40,6 @@ namespace DVLDDataAccessLayer
                 }
 
                 reader.Close();
-
 
             }
 
@@ -83,13 +89,14 @@ namespace DVLDDataAccessLayer
                     Phone = (string)reader["Phone"];
                     Email = (string)reader["Email"];
                     NationalityCountryID = (int)reader["NationalityCountryID"];
-                    if (ImagePath != null) {
+                    if (reader["ImagePath"] != DBNull.Value)
+                    {
                         ImagePath = (string)reader["ImagePath"];
                     }
-                }
-                else
-                {
-                    isFound = false;
+                    else
+                    {
+                        ImagePath = null;
+                    }
                 }
 
                 reader.Close();

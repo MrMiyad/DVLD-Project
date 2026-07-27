@@ -29,7 +29,8 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
-            this.TitlePersonDetails = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.TitlePersonDetails = new System.Windows.Forms.Label();
             this.usPersonDetails = new DVLD.People.usPersonDetails();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
@@ -41,34 +42,50 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(868, 112);
+            this.panel1.Size = new System.Drawing.Size(954, 112);
             this.panel1.TabIndex = 0;
+            // 
+            // btnClose
+            // 
+            this.btnClose.BackColor = System.Drawing.Color.White;
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClose.ForeColor = System.Drawing.Color.Black;
+            this.btnClose.Image = global::DVLD.Properties.Resources.cross_32;
+            this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnClose.Location = new System.Drawing.Point(709, 473);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(213, 53);
+            this.btnClose.TabIndex = 81;
+            this.btnClose.Text = "Close";
+            this.btnClose.UseVisualStyleBackColor = false;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // TitlePersonDetails
             // 
-            this.TitlePersonDetails.BackColor = System.Drawing.Color.Transparent;
-            this.TitlePersonDetails.Font = new System.Drawing.Font("Microsoft YaHei", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.TitlePersonDetails.AutoSize = true;
+            this.TitlePersonDetails.Font = new System.Drawing.Font("Microsoft PhagsPa", 28.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.TitlePersonDetails.ForeColor = System.Drawing.Color.White;
-            this.TitlePersonDetails.Location = new System.Drawing.Point(286, 33);
+            this.TitlePersonDetails.Location = new System.Drawing.Point(317, 28);
             this.TitlePersonDetails.Name = "TitlePersonDetails";
-            this.TitlePersonDetails.Size = new System.Drawing.Size(292, 54);
-            this.TitlePersonDetails.TabIndex = 1;
+            this.TitlePersonDetails.Size = new System.Drawing.Size(341, 62);
+            this.TitlePersonDetails.TabIndex = 83;
             this.TitlePersonDetails.Text = "Person Details";
             // 
             // usPersonDetails
             // 
-            this.usPersonDetails.Location = new System.Drawing.Point(3, 118);
+            this.usPersonDetails.Location = new System.Drawing.Point(21, 118);
             this.usPersonDetails.Name = "usPersonDetails";
-            this.usPersonDetails.Size = new System.Drawing.Size(855, 351);
-            this.usPersonDetails.TabIndex = 1;
-            this.usPersonDetails.Load += new System.EventHandler(this.usPersonDetails1_Load);
+            this.usPersonDetails.Size = new System.Drawing.Size(929, 350);
+            this.usPersonDetails.TabIndex = 82;
             // 
             // PersonDetailsForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(868, 500);
+            this.ClientSize = new System.Drawing.Size(954, 538);
             this.Controls.Add(this.usPersonDetails);
+            this.Controls.Add(this.btnClose);
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Name = "PersonDetailsForm";
@@ -84,7 +101,8 @@
         #endregion
 
         private System.Windows.Forms.Panel panel1;
-        private Guna.UI2.WinForms.Guna2HtmlLabel TitlePersonDetails;
+        private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.Label TitlePersonDetails;
         private usPersonDetails usPersonDetails;
     }
 }

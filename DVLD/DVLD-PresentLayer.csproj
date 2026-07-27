@@ -150,6 +150,9 @@
   <ItemGroup />
   <ItemGroup>
     <Content Include="Resources\account_settings 64.png" />
+    <None Include="Resources\DVLD Logo2.png" />
+    <None Include="Resources\DVLD Logo1.png" />
+    <None Include="Resources\Female 512.png" />
     <None Include="Resources\Add Person 401.png" />
     <None Include="Resources\account_settings 641.png" />
     <None Include="Resources\account_settings 642.png" />

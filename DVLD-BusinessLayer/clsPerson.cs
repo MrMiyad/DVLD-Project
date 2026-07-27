@@ -179,6 +179,10 @@ namespace DVLDBusinessLayer
             return false;
         }
 
+        public static bool DeletePerson(int PersonID)
+        {
+            return clsPersonData.DeletePerson(PersonID);
+        }
 
         public static int GetCountPeople() {
 

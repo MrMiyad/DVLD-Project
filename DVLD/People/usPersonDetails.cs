@@ -14,11 +14,10 @@ namespace DVLD.People
     public partial class usPersonDetails : UserControl
     {
         clsPerson Person;
-        public usPersonDetails(clsPerson Person)
+        public usPersonDetails()
         {
             InitializeComponent();
         
-            this.Person = Person;
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -28,17 +27,15 @@ namespace DVLD.People
 
         private void LinkLabEditPersonInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            AddEditPersonInfoForm frm = new AddEditPersonInfoForm();
-            frm.Show();
+            AddEditPersonInfoForm frm = new AddEditPersonInfoForm(Person.PersonID);
+            frm.ShowDialog();
         }
 
-        private void _FillComboCountry()
+        public void _LoadPerosnInfo(int PersonID)
         {
+            Person = clsPerson.Find(PersonID);
 
-        }
-        private void _LoadPerosnInfo()
-        {
-            _FillComboCountry();
+            labCountry.Text = clsCountry.Find(Person.NationalityCountryID).CountryName.ToString();
             labName.Text = Person.FullName;
             labPersonID.Text = Person.PersonID.ToString();
             labNationalNo.Text = Person.NationalNo;
@@ -55,14 +52,6 @@ namespace DVLD.People
             }
 
         }
-        private void usPersonDetails_Load(object sender, EventArgs e)
-        {
-            _LoadPerosnInfo();
 
-            
-        
-        
-        
-        }
     }
 }

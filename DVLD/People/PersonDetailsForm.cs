@@ -14,7 +14,6 @@ namespace DVLD.People
     public partial class PersonDetailsForm : Form
     {
         int PersonID;
-        clsPerson Person1;
         public PersonDetailsForm(int PersonID)
         {
             this.PersonID = PersonID;
@@ -23,14 +22,13 @@ namespace DVLD.People
 
         private void PersonDetailsForm_Load(object sender, EventArgs e)
         {
-            Person1 = clsPerson.Find(PersonID);
-            usPersonDetails us = new usPersonDetails(Person1);
+            usPersonDetails._LoadPerosnInfo(PersonID);
             
         }
 
-        private void usPersonDetails1_Load(object sender, EventArgs e)
+        private void btnClose_Click(object sender, EventArgs e)
         {
-
+            this.Close  ();
         }
     }
 }
