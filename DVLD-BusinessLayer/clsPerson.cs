@@ -16,12 +16,22 @@ namespace DVLDBusinessLayer
         public string ThirdName { get; set; }
         public string LastName { get; set; }
          public DateTime DateOfBirth { get; set; }
-        public byte Gendor { get; set; }
+        public short Gendor { get; set; }
         public string Address { get; set; }
         public string Phone { get; set; }
          public string Email { get; set; }
          public int NationalityCountryID { get; set; }
-         public string ImagePath { get; set; }
+
+        public clsCountry CountryInfo;
+
+        private string _ImagePath;
+        public string ImagePath
+        {
+            get {  return _ImagePath; }
+            set { _ImagePath = value; } 
+        }
+
+
 
        public string FullName
         {
@@ -38,7 +48,6 @@ namespace DVLDBusinessLayer
             this.ThirdName = "";
             this.LastName = "";
             this.DateOfBirth = DateTime.Now;
-            this.Gendor = 0;
             this.Address = "";
             this.Phone = "";
             this.Email = "";
@@ -50,7 +59,7 @@ namespace DVLDBusinessLayer
         }
 
         private clsPerson(int PersonID, string NationalNo, string FirstName,
-           string SecondName, string ThirdName, string LastName, DateTime DateOfBirth, byte Gendor, string Address,
+           string SecondName, string ThirdName, string LastName, DateTime DateOfBirth, short Gendor, string Address,
              string Phone, string Email, int NationalityCountryID, string ImagePath)
 
         {
@@ -66,6 +75,7 @@ namespace DVLDBusinessLayer
             this.Phone = Phone;
             this.Email = Email;
             this.NationalityCountryID = NationalityCountryID;
+            this.CountryInfo = Find.CountryInfo(NationalityCountryID);
             this.ImagePath = ImagePath;
             _Mode = enMode.Update;
 
@@ -74,9 +84,9 @@ namespace DVLDBusinessLayer
         private bool _AddNewPerson()
         {
 
-            this.PersonID = clsPersonData.AddNewPerson( NationalNo,  FirstName,
-            SecondName,  ThirdName,  LastName, DateOfBirth,  Gendor,  Address,
-              Phone,  Email,  NationalityCountryID,  ImagePath);
+            this.PersonID = clsPersonData.AddNewPerson( this.NationalNo, this.FirstName,
+            this.SecondName,  this.ThirdName,  this.LastName, this.DateOfBirth,  this.Gendor,  this.Address,
+              this.Phone,  this.Email,  this.NationalityCountryID,  this.ImagePath);
 
             return (this.PersonID != -1);
         }
@@ -99,7 +109,7 @@ namespace DVLDBusinessLayer
             string ThirdName = "";
             string LastName = "";
             DateTime DateOfBirth = DateTime.Now;
-            byte Gendor = 0;
+            short Gendor = 0;
             string Address = "";
             string Phone = "";
             string Email = "";
@@ -128,7 +138,7 @@ namespace DVLDBusinessLayer
             string ThirdName = "";
             string LastName = "";
             DateTime DateOfBirth = DateTime.Now;
-            byte Gendor = 0;
+            short Gendor = 0;
             string Address = "";
             string Phone = "";
             string Email = "";
@@ -196,6 +206,11 @@ namespace DVLDBusinessLayer
         public static bool IsPersonExist(int PersonID) 
         {        
             return clsPersonData.IsPersonExist(PersonID);
+        }
+
+        public static bool IsPersonExist(string NationalNo)
+        {
+            return clsPersonData.IsPersonExist(NationalNo);
         }
 
     }

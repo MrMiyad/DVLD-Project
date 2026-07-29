@@ -152,5 +152,13 @@ namespace DVLD.People
                 txtFilter.Visible = true;
             }
         }
+
+        private void dgvPeople_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            PersonDetailsForm frm = new PersonDetailsForm((int)dgvPeople.CurrentRow.Cells[0].Value);
+            frm.ShowDialog();
+            _LoadAllPeople();
+
+        }
     }
 }

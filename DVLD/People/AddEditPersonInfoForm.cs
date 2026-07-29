@@ -38,7 +38,6 @@ namespace DVLD.People
 
         void _LoadData()
         { 
-            labPersonID.Text = _PersonID.ToString();
 
             if (_Mode == enMode.AddNew)
             {
@@ -48,11 +47,12 @@ namespace DVLD.People
             }
             else 
             {
+                labPersonID.Text = _PersonID.ToString();
                 labTitleAddEditPerson.Text = "Update Person";
             }
             usAddEditPersonInfo._LoadDataPerson(_PersonID);
 
-            
+            labPersonID.Text = usAddEditPersonInfo.Person.PersonID.ToString();
         
         }
 

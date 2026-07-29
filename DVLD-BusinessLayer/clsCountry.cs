@@ -17,16 +17,12 @@ namespace DVLDBusinessLayer
             this.CountryName = CountryName;
         }
 
-        public static DataTable GetAllCountries() 
-        { 
-        return clsCountryData.GetAllCountries();
-        }
 
         public static clsCountry Find(int CountryID) 
         {
             string CountryName = "";
 
-            if (clsCountryData.FindCountryByID(CountryID, ref CountryName))
+            if (clsCountryData.GetCountryInfoByID(CountryID, ref CountryName))
             {
                 return new clsCountry(CountryID,CountryName);
             }
@@ -35,6 +31,27 @@ namespace DVLDBusinessLayer
                 return null;
             }
 
+        }
+
+        public static clsCountry Find(string CountryName)
+        {
+            int CountryID = -1;
+
+            if (clsCountryData.GetCountryInfoByName(ref CountryID, CountryName))
+            {
+                return new clsCountry(CountryID, CountryName);
+            }
+            else
+            {
+                return null;
+            }
+
+        }
+
+
+        public static DataTable GetAllCountries()
+        {
+            return clsCountryData.GetAllCountries();
         }
 
     }

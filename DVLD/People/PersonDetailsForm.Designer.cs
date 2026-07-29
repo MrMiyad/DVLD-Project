@@ -29,8 +29,8 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
-            this.btnClose = new System.Windows.Forms.Button();
             this.TitlePersonDetails = new System.Windows.Forms.Label();
+            this.btnClose = new System.Windows.Forms.Button();
             this.usPersonDetails = new DVLD.People.usPersonDetails();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
@@ -45,22 +45,6 @@
             this.panel1.Size = new System.Drawing.Size(954, 112);
             this.panel1.TabIndex = 0;
             // 
-            // btnClose
-            // 
-            this.btnClose.BackColor = System.Drawing.Color.White;
-            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClose.ForeColor = System.Drawing.Color.Black;
-            this.btnClose.Image = global::DVLD.Properties.Resources.cross_32;
-            this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(709, 473);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(213, 53);
-            this.btnClose.TabIndex = 81;
-            this.btnClose.Text = "Close";
-            this.btnClose.UseVisualStyleBackColor = false;
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
-            // 
             // TitlePersonDetails
             // 
             this.TitlePersonDetails.AutoSize = true;
@@ -71,6 +55,22 @@
             this.TitlePersonDetails.Size = new System.Drawing.Size(341, 62);
             this.TitlePersonDetails.TabIndex = 83;
             this.TitlePersonDetails.Text = "Person Details";
+            // 
+            // btnClose
+            // 
+            this.btnClose.BackColor = System.Drawing.Color.White;
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClose.ForeColor = System.Drawing.Color.Black;
+            this.btnClose.Image = global::DVLD.Properties.Resources.Close_321;
+            this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnClose.Location = new System.Drawing.Point(727, 474);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(171, 52);
+            this.btnClose.TabIndex = 81;
+            this.btnClose.Text = "Close";
+            this.btnClose.UseVisualStyleBackColor = false;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // usPersonDetails
             // 

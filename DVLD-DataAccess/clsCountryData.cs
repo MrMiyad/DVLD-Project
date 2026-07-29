@@ -17,7 +17,7 @@ namespace DVLDDataAccessLayer
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = "SELECT * FROM Countries";
+            string query = "SELECT * FROM Countries order by CountryName";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -50,7 +50,7 @@ namespace DVLDDataAccessLayer
             return dt;
         }
 
-        public static bool FindCountryByID(int CountryID, ref string CountryName) 
+        public static bool GetCountryInfoByID(int CountryID, ref string CountryName) 
         {
             bool IsFound = false;
 
@@ -85,5 +85,43 @@ namespace DVLDDataAccessLayer
             }
             return IsFound;
         }
+        public static bool GetCountryInfoByName(ref int CountryID, string CountryName)
+        {
+            bool IsFound = false;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string quary = "select * from Countries where CountryName = @CountryName";
+
+            SqlCommand command = new SqlCommand(quary, connection);
+
+            command.Parameters.AddWithValue("CountryName", CountryName);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.Read())
+                {
+                    IsFound = true;
+                    CountryID = (int)reader["CountryID"];
+                }
+
+                reader.Close();
+            }
+            catch (Exception)
+            {
+                IsFound = false;
+                throw;
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return IsFound;
+        }
+
+
+
     }
 }

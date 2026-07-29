@@ -55,13 +55,17 @@
             this.guna2HtmlLabel4 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.guna2HtmlLabel3 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            this.errorProvIsNationalExist = new System.Windows.Forms.ErrorProvider(this.components);
+            this.errorProviEmail = new System.Windows.Forms.ErrorProvider(this.components);
+            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.btnSave = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
             this.PictureBox = new Guna.UI2.WinForms.Guna2CirclePictureBox();
-            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.panelAddEditPersonInfo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PictureBox)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvIsNationalExist)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProviEmail)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.PictureBox)).BeginInit();
             this.SuspendLayout();
             // 
             // panelAddEditPersonInfo
@@ -96,7 +100,7 @@
             this.panelAddEditPersonInfo.Controls.Add(this.guna2HtmlLabel2);
             this.panelAddEditPersonInfo.Location = new System.Drawing.Point(5, 9);
             this.panelAddEditPersonInfo.Name = "panelAddEditPersonInfo";
-            this.panelAddEditPersonInfo.Size = new System.Drawing.Size(912, 397);
+            this.panelAddEditPersonInfo.Size = new System.Drawing.Size(912, 405);
             this.panelAddEditPersonInfo.TabIndex = 0;
             // 
             // combCountry
@@ -125,6 +129,7 @@
             this.txtEmail.Name = "txtEmail";
             this.txtEmail.Size = new System.Drawing.Size(237, 30);
             this.txtEmail.TabIndex = 117;
+            this.txtEmail.Validating += new System.ComponentModel.CancelEventHandler(this.txtEmail_Validating);
             // 
             // txtPhone
             // 
@@ -143,6 +148,7 @@
             this.txtNationalNo.Name = "txtNationalNo";
             this.txtNationalNo.Size = new System.Drawing.Size(145, 30);
             this.txtNationalNo.TabIndex = 115;
+            this.txtNationalNo.Validating += new System.ComponentModel.CancelEventHandler(this.txtNationalNo_Validating);
             // 
             // txtLastName
             // 
@@ -367,17 +373,29 @@
             this.guna2HtmlLabel2.TabIndex = 91;
             this.guna2HtmlLabel2.Text = "Name:";
             // 
+            // errorProvIsNationalExist
+            // 
+            this.errorProvIsNationalExist.ContainerControl = this;
+            // 
+            // errorProviEmail
+            // 
+            this.errorProviEmail.ContainerControl = this;
+            // 
+            // errorProvider1
+            // 
+            this.errorProvider1.ContainerControl = this;
+            // 
             // btnSave
             // 
             this.btnSave.BackColor = System.Drawing.Color.White;
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSave.ForeColor = System.Drawing.Color.Black;
-            this.btnSave.Image = global::DVLD.Properties.Resources.Save_32;
+            this.btnSave.Image = global::DVLD.Properties.Resources.Save_321;
             this.btnSave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSave.Location = new System.Drawing.Point(540, 340);
+            this.btnSave.Location = new System.Drawing.Point(520, 339);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(190, 53);
+            this.btnSave.Size = new System.Drawing.Size(136, 53);
             this.btnSave.TabIndex = 109;
             this.btnSave.Text = "Save";
             this.btnSave.UseVisualStyleBackColor = false;
@@ -389,11 +407,11 @@
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClose.ForeColor = System.Drawing.Color.Black;
-            this.btnClose.Image = global::DVLD.Properties.Resources.cross_32;
+            this.btnClose.Image = global::DVLD.Properties.Resources.Close_321;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(338, 340);
+            this.btnClose.Location = new System.Drawing.Point(375, 339);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(196, 53);
+            this.btnClose.Size = new System.Drawing.Size(138, 53);
             this.btnClose.TabIndex = 108;
             this.btnClose.Text = "Close";
             this.btnClose.UseVisualStyleBackColor = false;
@@ -413,10 +431,6 @@
             this.PictureBox.TabStop = false;
             this.PictureBox.Click += new System.EventHandler(this.PictureBox_Click);
             // 
-            // errorProvider1
-            // 
-            this.errorProvider1.ContainerControl = this;
-            // 
             // usAddEditPersonInfo
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -424,10 +438,13 @@
             this.Controls.Add(this.panelAddEditPersonInfo);
             this.Name = "usAddEditPersonInfo";
             this.Size = new System.Drawing.Size(927, 417);
+            this.Load += new System.EventHandler(this.usAddEditPersonInfo_Load);
             this.panelAddEditPersonInfo.ResumeLayout(false);
             this.panelAddEditPersonInfo.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PictureBox)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvIsNationalExist)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProviEmail)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.PictureBox)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -463,6 +480,8 @@
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel3;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel2;
         private System.Windows.Forms.ComboBox combCountry;
+        private System.Windows.Forms.ErrorProvider errorProvIsNationalExist;
+        private System.Windows.Forms.ErrorProvider errorProviEmail;
         private System.Windows.Forms.ErrorProvider errorProvider1;
     }
 }

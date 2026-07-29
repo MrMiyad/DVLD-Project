@@ -56,7 +56,7 @@ FROM     Countries INNER JOIN
         }
 
         public static bool GetPersonInfoByID(int PersonID,ref string NationalNo ,ref string FirstName,
-          ref string SecondName, ref string ThirdName, ref string LastName, ref DateTime DateOfBirth ,ref byte Gendor,ref string Address,
+          ref string SecondName, ref string ThirdName, ref string LastName, ref DateTime DateOfBirth ,ref short Gendor,ref string Address,
             ref string Phone ,ref string Email,ref int NationalityCountryID,ref string ImagePath)
         {
             bool isFound = false;
@@ -81,13 +81,32 @@ FROM     Countries INNER JOIN
                     NationalNo = (string)reader["NationalNo"];
                     FirstName = (string)reader["FirstName"];
                     SecondName = (string)reader["SecondName"];
-                    ThirdName = (string)reader["ThirdName"];
+
+                    if (reader["ThirdName"] != DBNull.Value)
+                    {
+                        ThirdName = (string)reader["ThirdName"];
+                    }
+                    else
+                    {
+                        ThirdName = "";
+                    }
+
+
                     LastName = (string)reader["LastName"];
                     DateOfBirth = (DateTime)reader["DateOfBirth"];
-                    Gendor = (byte)reader["Gendor"];
+                    Gendor = (short)reader["Gendor"];
                     Address = (string)reader["Address"];
                     Phone = (string)reader["Phone"];
-                    Email = (string)reader["Email"];
+                    if (reader["Email"] != DBNull.Value)
+                    {
+                        Email = (string)reader["Email"];
+                    }
+                    else
+                    {
+                        Email = "";
+                    }
+
+
                     NationalityCountryID = (int)reader["NationalityCountryID"];
                     if (reader["ImagePath"] != DBNull.Value)
                     {
@@ -98,7 +117,7 @@ FROM     Countries INNER JOIN
                         ImagePath = null;
                     }
                 }
-
+                else { isFound = false; }
                 reader.Close();
 
 
@@ -116,7 +135,7 @@ FROM     Countries INNER JOIN
         }
 
         public static bool GetPersonInfoByNationalNo( string NationalNo, ref int PersonID, ref string FirstName,
-   ref string SecondName, ref string ThirdName, ref string LastName, ref DateTime DateOfBirth, ref byte Gendor, ref string Address,
+   ref string SecondName, ref string ThirdName, ref string LastName, ref DateTime DateOfBirth, ref short Gendor, ref string Address,
      ref string Phone, ref string Email, ref int NationalityCountryID, ref string ImagePath)
         {
             bool isFound = false;
@@ -141,23 +160,43 @@ FROM     Countries INNER JOIN
                     PersonID = (int)reader["PersonID"];
                     FirstName = (string)reader["FirstName"];
                     SecondName = (string)reader["SecondName"];
-                    ThirdName = (string)reader["ThirdName"];
+
+                    if (reader["ThirdName"] != DBNull.Value)
+                    {
+                        ThirdName = (string)reader["ThirdName"];
+                    }
+                    else
+                    {
+                        ThirdName = "";
+                    }
+
+
                     LastName = (string)reader["LastName"];
                     DateOfBirth = (DateTime)reader["DateOfBirth"];
-                    Gendor = (byte)reader["Gendor"];
+                    Gendor = (short)reader["Gendor"];
                     Address = (string)reader["Address"];
                     Phone = (string)reader["Phone"];
-                    Email = (string)reader["Email"];
+                    if (reader["Email"] != DBNull.Value)
+                    {
+                        Email = (string)reader["Email"];
+                    }
+                    else
+                    {
+                        Email = "";
+                    }
+
+
                     NationalityCountryID = (int)reader["NationalityCountryID"];
-                    if (ImagePath != null)
+                    if (reader["ImagePath"] != DBNull.Value)
                     {
                         ImagePath = (string)reader["ImagePath"];
                     }
+                    else
+                    {
+                        ImagePath = null;
+                    }
                 }
-                else
-                {
-                    isFound = false;
-                }
+                else { isFound = false; }
 
                 reader.Close();
 
@@ -178,7 +217,7 @@ FROM     Countries INNER JOIN
 
 
         public static int AddNewPerson(string NationalNo,  string FirstName,
-           string SecondName,  string ThirdName,  string LastName,  DateTime DateOfBirth, byte Gendor, string Address,
+           string SecondName,  string ThirdName,  string LastName,  DateTime DateOfBirth, short Gendor, string Address,
              string Phone,  string Email,  int NationalityCountryID,  string ImagePath)
         {
             int PersonID = -1;
@@ -234,7 +273,7 @@ FROM     Countries INNER JOIN
         }
 
         public static bool UpdatePerson(int PersonID, string NationalNo, string FirstName,
-           string SecondName, string ThirdName, string LastName, DateTime DateOfBirth, byte Gendor, string Address,
+           string SecondName, string ThirdName, string LastName, DateTime DateOfBirth, short Gendor, string Address,
              string Phone, string Email, int NationalityCountryID, string ImagePath)
         {
 
@@ -362,7 +401,7 @@ FROM     Countries INNER JOIN
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = "SELECT Found=1 FROM Customers WHERE PersonID = @PersonID";
+            string query = "SELECT Found=1 FROM People WHERE PersonID = @PersonID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -389,6 +428,41 @@ FROM     Countries INNER JOIN
 
             return isFound;
         }
+
+        public static bool IsPersonExist(string NationalNo)
+        {
+            bool isFound = false;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = "SELECT Found=1 FROM People WHERE NationalNo = @NationalNo";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@NationalNo", NationalNo);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+                isFound = reader.HasRows;
+
+                reader.Close();
+            }
+            catch (Exception)
+            {
+
+                isFound = false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return isFound;
+        }
+
 
     }
 }

@@ -19,7 +19,7 @@ namespace DVLD.People
 
         public enMode _Mode;
         
-        clsPerson Person;
+        public clsPerson Person;
         public usAddEditPersonInfo()
         {
             InitializeComponent();
@@ -33,7 +33,7 @@ namespace DVLD.People
 
         void _FillComboCountry()
         {
-            DataTable dt = clsCountry.GetAllCountries ();
+            DataTable dt = clsCountry.GetAllCountries();
 
             foreach (DataRow row in dt.Rows) 
             {
@@ -42,7 +42,7 @@ namespace DVLD.People
             
             }
 
-
+            combCountry.SelectedItem = "Yemen";
 
         }
 
@@ -71,7 +71,7 @@ namespace DVLD.People
             txtNationalNo.Text = Person.NationalNo;
             txtPhone.Text = Person.Phone;
             dtpDateOfBirth.Text = Person.DateOfBirth.ToString();
-            combCountry.SelectedIndex = Person.NationalityCountryID;
+            combCountry.SelectedIndex = Person.NationalityCountryID -1;
             if (Person.Gendor == 0)
             {
                 rdMale.Checked = true;
@@ -99,33 +99,83 @@ namespace DVLD.People
 
         private void btnClose_Click_1(object sender, EventArgs e)
         {
-
+            this.FindForm()?.Close();
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
+
+            if (string.IsNullOrWhiteSpace(txtFirstName.Text))
+            {
+                txtFirstName.Focus();
+                errorProvider1.SetError(txtFirstName, "First name is required");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtSecondName.Text))
+            {
+                txtSecondName.Focus();
+                errorProvider1.SetError(txtSecondName, "Second name is required!");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtThirdName.Text))
+            {
+                txtThirdName.Focus();
+                errorProvider1.SetError(txtThirdName, "Third name is required!");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtLastName.Text))
+            {
+                txtLastName.Focus();
+                errorProvider1.SetError(txtLastName, "Last name is required!");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtNationalNo.Text))
+            {
+                txtNationalNo.Focus();
+                errorProvider1.SetError(txtNationalNo, "National No is required!");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtPhone.Text))
+            {
+                txtPhone.Focus();
+                errorProvider1.SetError(txtPhone, "Phone number is required!");
+                return;
+            }
+            else
+            {
+                errorProvIsNationalExist.SetError(txtNationalNo, "");
+            }
             Person.FirstName = txtFirstName.Text;
             Person.SecondName = txtSecondName.Text;
             Person.ThirdName = txtThirdName.Text;
-            Person.LastName = txtLastName.Text; 
+            Person.LastName = txtLastName.Text;
             Person.Address = txtAddress.Text;
             Person.Email = txtEmail.Text;
             Person.Phone = txtPhone.Text;
             Person.DateOfBirth = dtpDateOfBirth.Value;
-            Person.NationalityCountryID = combCountry.SelectedIndex;
-            if (rdMale.Checked) 
+            Person.NationalityCountryID = combCountry.SelectedIndex + 1 ;
+            if (rdMale.Checked)
             {
-                Person.Gendor = (byte)rdMale.Tag;
+                Person.Gendor =Convert.ToByte( rdMale.Tag);
             }
             if (rdFemale.Checked)
             {
-                Person.Gendor = (byte)rdFemale.Tag;
+                Person.Gendor = Convert.ToByte(rdFemale.Tag);
             }
-
 
             if (Person.Save())
             {
-                
+                MessageBox.Show("Data Saved Successfully", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                MessageBox.Show("Data is not Saved", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
             }
 
         }
@@ -143,6 +193,40 @@ namespace DVLD.People
         private void rdFemale_CheckedChanged(object sender, EventArgs e)
         {
             PictureBox.Image = Resources.Female_512;
+        }
+
+        private void txtNationalNo_Validating(object sender, CancelEventArgs e)
+        {
+            if (clsPerson.IsPersonExist(txtNationalNo.Text)) 
+            {
+                e.Cancel = true;
+                txtNationalNo.Focus();
+                errorProvIsNationalExist.SetError(txtNationalNo,"National number is used for another person");
+            }
+            else{
+                e.Cancel= false;
+                errorProvIsNationalExist.SetError(txtNationalNo,"");
+            }
+        }
+
+        private void txtEmail_Validating(object sender, CancelEventArgs e)
+        {
+            if (!txtEmail.Text.Contains('@') && !string.IsNullOrWhiteSpace(txtEmail.Text))
+            {
+                e.Cancel = true;
+                txtEmail.Focus();
+                errorProviEmail.SetError(txtEmail, "invalid Email Address Format!");
+            }
+            else 
+            {
+                e.Cancel = false;
+                errorProviEmail.SetError(txtEmail,"");
+            }
+        }
+
+        private void usAddEditPersonInfo_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
