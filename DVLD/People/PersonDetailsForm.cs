@@ -13,22 +13,26 @@ namespace DVLD.People
 {
     public partial class PersonDetailsForm : Form
     {
-        int PersonID;
         public PersonDetailsForm(int PersonID)
         {
-            this.PersonID = PersonID;
             InitializeComponent();
+            usPersonDetails.LoadPerosnInfo(PersonID);
+
+        }
+        public PersonDetailsForm(string NationalNo)
+        {
+            InitializeComponent();
+            usPersonDetails.LoadPerosnInfo(NationalNo);
+
         }
 
         private void PersonDetailsForm_Load(object sender, EventArgs e)
         {
-            usPersonDetails._LoadPerosnInfo(PersonID);
-            
         }
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            this.Close  ();
+            this.Close();
         }
     }
 }

@@ -36,6 +36,7 @@ namespace DVLD
         {
             if (frm == null || frm.IsDisposed)
                 frm = new ManagePeopleForm();
+            
             frm.MdiParent = this;
             frm.Show();
         }

@@ -75,7 +75,7 @@ namespace DVLDBusinessLayer
             this.Phone = Phone;
             this.Email = Email;
             this.NationalityCountryID = NationalityCountryID;
-            this.CountryInfo = Find.CountryInfo(NationalityCountryID);
+            this.CountryInfo = clsCountry.Find(NationalityCountryID);
             this.ImagePath = ImagePath;
             _Mode = enMode.Update;
 
@@ -109,7 +109,7 @@ namespace DVLDBusinessLayer
             string ThirdName = "";
             string LastName = "";
             DateTime DateOfBirth = DateTime.Now;
-            short Gendor = 0;
+            short Gendor = -1;
             string Address = "";
             string Phone = "";
             string Email = "";

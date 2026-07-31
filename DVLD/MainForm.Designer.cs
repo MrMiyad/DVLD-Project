@@ -31,13 +31,30 @@
             this.menuMain = new System.Windows.Forms.MenuStrip();
             this.menuApplications = new System.Windows.Forms.ToolStripMenuItem();
             this.asdfsadfsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.asdfasdfToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.newDrivingLicenseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.localLicenseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.internationalLicenseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.renewDrivingLicenseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
+            this.replacToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.releaseDetainedToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.detakeLicenseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.asdfasdfToolStripMenuItem = new System.Windows.Forms.ToolStripSeparator();
             this.vehicleLicenseServicesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.lToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.internationalDrivingLicenseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
             this.manageApplicatonToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.manageApplicationsTypesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.manageTestTypesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuPeople = new System.Windows.Forms.ToolStripMenuItem();
             this.menuDrivers = new System.Windows.Forms.ToolStripMenuItem();
             this.menuUsers = new System.Windows.Forms.ToolStripMenuItem();
             this.menuAccountSettings = new System.Windows.Forms.ToolStripMenuItem();
+            this.currentUserInfoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.changePasswordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.signOutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuMain.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -55,7 +72,7 @@
             this.menuMain.Location = new System.Drawing.Point(0, 0);
             this.menuMain.Name = "menuMain";
             this.menuMain.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
-            this.menuMain.Size = new System.Drawing.Size(1073, 72);
+            this.menuMain.Size = new System.Drawing.Size(1146, 72);
             this.menuMain.TabIndex = 0;
             this.menuMain.Text = "menuMain";
             // 
@@ -65,7 +82,10 @@
             this.asdfsadfsToolStripMenuItem,
             this.asdfasdfToolStripMenuItem,
             this.vehicleLicenseServicesToolStripMenuItem,
-            this.manageApplicatonToolStripMenuItem});
+            this.toolStripSeparator3,
+            this.manageApplicatonToolStripMenuItem,
+            this.manageApplicationsTypesToolStripMenuItem,
+            this.manageTestTypesToolStripMenuItem});
             this.menuApplications.Font = new System.Drawing.Font("Segoe UI Black", 15.2F, System.Drawing.FontStyle.Bold);
             this.menuApplications.ForeColor = System.Drawing.Color.White;
             this.menuApplications.Image = global::DVLD.Properties.Resources.Applications;
@@ -77,33 +97,130 @@
             // 
             // asdfsadfsToolStripMenuItem
             // 
+            this.asdfsadfsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.newDrivingLicenseToolStripMenuItem,
+            this.toolStripSeparator1,
+            this.renewDrivingLicenseToolStripMenuItem,
+            this.toolStripSeparator2,
+            this.replacToolStripMenuItem,
+            this.releaseDetainedToolStripMenuItem,
+            this.detakeLicenseToolStripMenuItem});
             this.asdfsadfsToolStripMenuItem.Image = global::DVLD.Properties.Resources.List_32;
             this.asdfsadfsToolStripMenuItem.Name = "asdfsadfsToolStripMenuItem";
-            this.asdfsadfsToolStripMenuItem.Size = new System.Drawing.Size(469, 40);
-            this.asdfsadfsToolStripMenuItem.Text = "List Applications";
+            this.asdfsadfsToolStripMenuItem.Size = new System.Drawing.Size(461, 40);
+            this.asdfsadfsToolStripMenuItem.Text = "Driving License Services";
             this.asdfsadfsToolStripMenuItem.Click += new System.EventHandler(this.asdfsadfsToolStripMenuItem_Click);
+            // 
+            // newDrivingLicenseToolStripMenuItem
+            // 
+            this.newDrivingLicenseToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.localLicenseToolStripMenuItem,
+            this.internationalLicenseToolStripMenuItem});
+            this.newDrivingLicenseToolStripMenuItem.Name = "newDrivingLicenseToolStripMenuItem";
+            this.newDrivingLicenseToolStripMenuItem.Size = new System.Drawing.Size(651, 40);
+            this.newDrivingLicenseToolStripMenuItem.Text = "New Driving License";
+            // 
+            // localLicenseToolStripMenuItem
+            // 
+            this.localLicenseToolStripMenuItem.Name = "localLicenseToolStripMenuItem";
+            this.localLicenseToolStripMenuItem.Size = new System.Drawing.Size(372, 40);
+            this.localLicenseToolStripMenuItem.Text = "Local License";
+            // 
+            // internationalLicenseToolStripMenuItem
+            // 
+            this.internationalLicenseToolStripMenuItem.Name = "internationalLicenseToolStripMenuItem";
+            this.internationalLicenseToolStripMenuItem.Size = new System.Drawing.Size(372, 40);
+            this.internationalLicenseToolStripMenuItem.Text = "International License";
+            // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(648, 6);
+            // 
+            // renewDrivingLicenseToolStripMenuItem
+            // 
+            this.renewDrivingLicenseToolStripMenuItem.Name = "renewDrivingLicenseToolStripMenuItem";
+            this.renewDrivingLicenseToolStripMenuItem.Size = new System.Drawing.Size(651, 40);
+            this.renewDrivingLicenseToolStripMenuItem.Text = "Renew Driving License";
+            // 
+            // toolStripSeparator2
+            // 
+            this.toolStripSeparator2.Name = "toolStripSeparator2";
+            this.toolStripSeparator2.Size = new System.Drawing.Size(648, 6);
+            // 
+            // replacToolStripMenuItem
+            // 
+            this.replacToolStripMenuItem.Name = "replacToolStripMenuItem";
+            this.replacToolStripMenuItem.Size = new System.Drawing.Size(651, 40);
+            this.replacToolStripMenuItem.Text = "Replacement  for Lost or Damaged License";
+            // 
+            // releaseDetainedToolStripMenuItem
+            // 
+            this.releaseDetainedToolStripMenuItem.Name = "releaseDetainedToolStripMenuItem";
+            this.releaseDetainedToolStripMenuItem.Size = new System.Drawing.Size(651, 40);
+            this.releaseDetainedToolStripMenuItem.Text = "Release Detained Driving License";
+            // 
+            // detakeLicenseToolStripMenuItem
+            // 
+            this.detakeLicenseToolStripMenuItem.Name = "detakeLicenseToolStripMenuItem";
+            this.detakeLicenseToolStripMenuItem.Size = new System.Drawing.Size(651, 40);
+            this.detakeLicenseToolStripMenuItem.Text = "Detake License";
             // 
             // asdfasdfToolStripMenuItem
             // 
-            this.asdfasdfToolStripMenuItem.Image = global::DVLD.Properties.Resources.Driver_Main;
             this.asdfasdfToolStripMenuItem.Name = "asdfasdfToolStripMenuItem";
-            this.asdfasdfToolStripMenuItem.Size = new System.Drawing.Size(469, 40);
-            this.asdfasdfToolStripMenuItem.Text = "Driving License Applications";
+            this.asdfasdfToolStripMenuItem.Size = new System.Drawing.Size(458, 6);
             this.asdfasdfToolStripMenuItem.Click += new System.EventHandler(this.asdfasdfToolStripMenuItem_Click);
             // 
             // vehicleLicenseServicesToolStripMenuItem
             // 
+            this.vehicleLicenseServicesToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.lToolStripMenuItem,
+            this.internationalDrivingLicenseToolStripMenuItem});
             this.vehicleLicenseServicesToolStripMenuItem.Image = global::DVLD.Properties.Resources.Driver_License_48;
             this.vehicleLicenseServicesToolStripMenuItem.Name = "vehicleLicenseServicesToolStripMenuItem";
-            this.vehicleLicenseServicesToolStripMenuItem.Size = new System.Drawing.Size(469, 40);
-            this.vehicleLicenseServicesToolStripMenuItem.Text = "Vehicle License Services";
+            this.vehicleLicenseServicesToolStripMenuItem.Size = new System.Drawing.Size(461, 40);
+            this.vehicleLicenseServicesToolStripMenuItem.Text = "Manage Applications";
+            // 
+            // lToolStripMenuItem
+            // 
+            this.lToolStripMenuItem.Image = global::DVLD.Properties.Resources.Local_Driving_License_512;
+            this.lToolStripMenuItem.Name = "lToolStripMenuItem";
+            this.lToolStripMenuItem.Size = new System.Drawing.Size(542, 40);
+            this.lToolStripMenuItem.Text = "Local Driving License Applications";
+            // 
+            // internationalDrivingLicenseToolStripMenuItem
+            // 
+            this.internationalDrivingLicenseToolStripMenuItem.Image = global::DVLD.Properties.Resources.International_32;
+            this.internationalDrivingLicenseToolStripMenuItem.Name = "internationalDrivingLicenseToolStripMenuItem";
+            this.internationalDrivingLicenseToolStripMenuItem.Size = new System.Drawing.Size(542, 40);
+            this.internationalDrivingLicenseToolStripMenuItem.Text = "International Driving License";
+            // 
+            // toolStripSeparator3
+            // 
+            this.toolStripSeparator3.Name = "toolStripSeparator3";
+            this.toolStripSeparator3.Size = new System.Drawing.Size(458, 6);
             // 
             // manageApplicatonToolStripMenuItem
             // 
             this.manageApplicatonToolStripMenuItem.Image = global::DVLD.Properties.Resources.Manage_Applications_32;
             this.manageApplicatonToolStripMenuItem.Name = "manageApplicatonToolStripMenuItem";
-            this.manageApplicatonToolStripMenuItem.Size = new System.Drawing.Size(469, 40);
-            this.manageApplicatonToolStripMenuItem.Text = "Manage Applicaton Types";
+            this.manageApplicatonToolStripMenuItem.Size = new System.Drawing.Size(461, 40);
+            this.manageApplicatonToolStripMenuItem.Text = "Detained Licenses";
+            // 
+            // manageApplicationsTypesToolStripMenuItem
+            // 
+            this.manageApplicationsTypesToolStripMenuItem.Image = global::DVLD.Properties.Resources.Manage_Applications_321;
+            this.manageApplicationsTypesToolStripMenuItem.Name = "manageApplicationsTypesToolStripMenuItem";
+            this.manageApplicationsTypesToolStripMenuItem.Size = new System.Drawing.Size(461, 40);
+            this.manageApplicationsTypesToolStripMenuItem.Text = "Manage Applications Types";
+            // 
+            // manageTestTypesToolStripMenuItem
+            // 
+            this.manageTestTypesToolStripMenuItem.Image = global::DVLD.Properties.Resources.Manage_Applications_322;
+            this.manageTestTypesToolStripMenuItem.Name = "manageTestTypesToolStripMenuItem";
+            this.manageTestTypesToolStripMenuItem.Size = new System.Drawing.Size(461, 40);
+            this.manageTestTypesToolStripMenuItem.Text = "Manage Test Types";
             // 
             // menuPeople
             // 
@@ -142,6 +259,10 @@
             // menuAccountSettings
             // 
             this.menuAccountSettings.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.menuAccountSettings.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.currentUserInfoToolStripMenuItem,
+            this.changePasswordToolStripMenuItem,
+            this.signOutToolStripMenuItem});
             this.menuAccountSettings.Font = new System.Drawing.Font("Segoe UI Black", 15.2F, System.Drawing.FontStyle.Bold);
             this.menuAccountSettings.ForeColor = System.Drawing.Color.White;
             this.menuAccountSettings.Image = global::DVLD.Properties.Resources.account_settings_642;
@@ -150,15 +271,38 @@
             this.menuAccountSettings.Size = new System.Drawing.Size(280, 68);
             this.menuAccountSettings.Text = "Acccount Settings";
             // 
+            // currentUserInfoToolStripMenuItem
+            // 
+            this.currentUserInfoToolStripMenuItem.Image = global::DVLD.Properties.Resources.User_32__2;
+            this.currentUserInfoToolStripMenuItem.Name = "currentUserInfoToolStripMenuItem";
+            this.currentUserInfoToolStripMenuItem.Size = new System.Drawing.Size(330, 40);
+            this.currentUserInfoToolStripMenuItem.Text = "Current User Info";
+            // 
+            // changePasswordToolStripMenuItem
+            // 
+            this.changePasswordToolStripMenuItem.Image = global::DVLD.Properties.Resources.Password_32;
+            this.changePasswordToolStripMenuItem.Name = "changePasswordToolStripMenuItem";
+            this.changePasswordToolStripMenuItem.Size = new System.Drawing.Size(330, 40);
+            this.changePasswordToolStripMenuItem.Text = "Change Password";
+            // 
+            // signOutToolStripMenuItem
+            // 
+            this.signOutToolStripMenuItem.Image = global::DVLD.Properties.Resources.Sign_Out_32;
+            this.signOutToolStripMenuItem.Name = "signOutToolStripMenuItem";
+            this.signOutToolStripMenuItem.Size = new System.Drawing.Size(330, 40);
+            this.signOutToolStripMenuItem.Text = "Sign Out";
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.White;
             this.BackgroundImage = global::DVLD.Properties.Resources.DVLD_Logo2;
-            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(1073, 613);
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.ClientSize = new System.Drawing.Size(1146, 613);
             this.Controls.Add(this.menuMain);
             this.DoubleBuffered = true;
+            this.ForeColor = System.Drawing.SystemColors.ControlText;
             this.IsMdiContainer = true;
             this.MainMenuStrip = this.menuMain;
             this.Name = "MainForm";
@@ -174,14 +318,31 @@
 
         #endregion
         private System.Windows.Forms.MenuStrip menuMain;
-        private System.Windows.Forms.ToolStripMenuItem menuApplications;
-        private System.Windows.Forms.ToolStripMenuItem asdfsadfsToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem asdfasdfToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem menuPeople;
         private System.Windows.Forms.ToolStripMenuItem menuDrivers;
         private System.Windows.Forms.ToolStripMenuItem menuUsers;
         private System.Windows.Forms.ToolStripMenuItem menuAccountSettings;
+        private System.Windows.Forms.ToolStripMenuItem menuApplications;
+        private System.Windows.Forms.ToolStripMenuItem asdfsadfsToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem newDrivingLicenseToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
+        private System.Windows.Forms.ToolStripMenuItem renewDrivingLicenseToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
+        private System.Windows.Forms.ToolStripMenuItem replacToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem releaseDetainedToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem detakeLicenseToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator asdfasdfToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem vehicleLicenseServicesToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator3;
         private System.Windows.Forms.ToolStripMenuItem manageApplicatonToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem localLicenseToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem internationalLicenseToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem manageApplicationsTypesToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem manageTestTypesToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem lToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem internationalDrivingLicenseToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem currentUserInfoToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem changePasswordToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem signOutToolStripMenuItem;
     }
 }

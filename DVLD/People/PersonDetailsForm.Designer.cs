@@ -42,7 +42,7 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(954, 112);
+            this.panel1.Size = new System.Drawing.Size(997, 112);
             this.panel1.TabIndex = 0;
             // 
             // TitlePersonDetails
@@ -64,7 +64,7 @@
             this.btnClose.ForeColor = System.Drawing.Color.Black;
             this.btnClose.Image = global::DVLD.Properties.Resources.Close_321;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(727, 474);
+            this.btnClose.Location = new System.Drawing.Point(777, 458);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(171, 52);
             this.btnClose.TabIndex = 81;
@@ -74,16 +74,16 @@
             // 
             // usPersonDetails
             // 
-            this.usPersonDetails.Location = new System.Drawing.Point(21, 118);
+            this.usPersonDetails.Location = new System.Drawing.Point(1, 114);
             this.usPersonDetails.Name = "usPersonDetails";
-            this.usPersonDetails.Size = new System.Drawing.Size(929, 350);
+            this.usPersonDetails.Size = new System.Drawing.Size(996, 334);
             this.usPersonDetails.TabIndex = 82;
             // 
             // PersonDetailsForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(954, 538);
+            this.ClientSize = new System.Drawing.Size(997, 519);
             this.Controls.Add(this.usPersonDetails);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.panel1);

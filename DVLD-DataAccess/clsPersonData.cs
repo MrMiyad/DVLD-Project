@@ -15,14 +15,15 @@ namespace DVLDDataAccessLayer
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"SELECT People.PersonID as [Person ID]	,People.NationalNo as [National No] , People.FirstName as [First Name], People.SecondName as [Second Name] , People.ThirdName as [Third Name], People.LastName as [Last Name],
-		Gender = case 
-					when Gendor = 0 then 'Male'
-					when Gendor = 1 then 'Female'
-				END, People.DateOfBirth as [Date of birth], Countries.CountryName as [Country], People.Phone as [Phone], People.Email as [Email]
-FROM     Countries INNER JOIN
-                  People ON Countries.CountryID = People.NationalityCountryID
-				  
+            string query = @"SELECT People.PersonID,People.NationalNo,People.FirstName,People.SecondName,People.ThirdName,People.LastName,
+CASE
+     WHEN People.Gendor = 0 THEN 'Male'
+     WHEN People.Gendor = 1 THEN 'Female'
+     ELSE 'Unknown'
+ END AS Gendor,
+People.DateOfBirth,Countries.CountryName,People.Phone,People.Email FROM People
+INNER JOIN Countries
+    ON People.NationalityCountryID = Countries.CountryID;
 ";
 
             SqlCommand command = new SqlCommand(query, connection);
@@ -94,8 +95,17 @@ FROM     Countries INNER JOIN
 
                     LastName = (string)reader["LastName"];
                     DateOfBirth = (DateTime)reader["DateOfBirth"];
-                    Gendor = (short)reader["Gendor"];
-                    Address = (string)reader["Address"];
+                    if (reader["Address"] != DBNull.Value)
+                    {
+                        Address = (string)reader["Address"];
+                    }
+                    else{
+                        Address = "";
+                    }
+
+                    Gendor = Convert.ToInt16( reader["Gendor"]);
+
+
                     Phone = (string)reader["Phone"];
                     if (reader["Email"] != DBNull.Value)
                     {
@@ -173,7 +183,7 @@ FROM     Countries INNER JOIN
 
                     LastName = (string)reader["LastName"];
                     DateOfBirth = (DateTime)reader["DateOfBirth"];
-                    Gendor = (short)reader["Gendor"];
+                    Gendor =Convert.ToInt16( reader["Gendor"]);
                     Address = (string)reader["Address"];
                     Phone = (string)reader["Phone"];
                     if (reader["Email"] != DBNull.Value)
@@ -224,10 +234,10 @@ FROM     Countries INNER JOIN
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"INSERT INTO Customers (NationalNo,FirstName ,SecondName, ThirdName, LastName,DateOfBirth,
+            string query = @"INSERT INTO People (NationalNo,FirstName ,SecondName, ThirdName, LastName,DateOfBirth,
                             Gendor ,Address, Phone, Email,NationalityCountryID,ImagePath)
                              VALUES (@NationalNo,@FirstName ,@SecondName, @ThirdName, @LastName,@DateOfBirth,
-                                @Gendor,@Address,@Phone,@Email,@NationalityCountryID,ImagePath);
+                                @Gendor,@Address,@Phone,@Email,@NationalityCountryID,@ImagePath);
                              SELECT SCOPE_IDENTITY();";
 
             SqlCommand command = new SqlCommand(query, connection);
@@ -285,14 +295,14 @@ FROM     Countries INNER JOIN
                                 FirstName = @FirstName,
                                 SecondName = @SecondName, 
                                 ThirdName = @ThirdName, 
-                                LastName = @LastName 
+                                LastName = @LastName,
                                 DateOfBirth = @DateOfBirth,
                                 Gendor = @Gendor, 
                                 Email = @Email, 
-                                Address = @Address 
+                                Address = @Address ,
                                 NationalityCountryID = @NationalityCountryID,
                                 ImagePath = @ImagePath, 
-                                Phone = @Phone, 
+                                Phone = @Phone 
                                 where PersonID = @PersonID";
 
             SqlCommand command = new SqlCommand(query, connection);
