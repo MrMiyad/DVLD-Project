@@ -12,6 +12,21 @@
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -53,6 +68,21 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ApplicationTypes\EditApplicationType.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ApplicationTypes\EditApplicationType.Designer.cs">
+      <DependentUpon>EditApplicationType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ApplicationTypes\ManageApplicationTypesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ApplicationTypes\ManageApplicationTypesForm.Designer.cs">
+      <DependentUpon>ManageApplicationTypesForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Global Classes\clsGlobal.cs" />
+    <Compile Include="Global Classes\clsValidation.cs" />
+    <Compile Include="Global Classes\util.cs" />
     <Compile Include="LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -89,26 +119,50 @@
     <Compile Include="People\PersonDetailsForm.Designer.cs">
       <DependentUpon>PersonDetailsForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="People\usAddEditPersonInfo.cs">
+    <Compile Include="People\Controls\usAddEditPersonInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="People\usAddEditPersonInfo.Designer.cs">
+    <Compile Include="People\Controls\usAddEditPersonInfo.Designer.cs">
       <DependentUpon>usAddEditPersonInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="People\usFilterPersonInfo.cs">
+    <Compile Include="People\Controls\usFilterPersonInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="People\usFilterPersonInfo.Designer.cs">
+    <Compile Include="People\Controls\usFilterPersonInfo.Designer.cs">
       <DependentUpon>usFilterPersonInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="People\usPersonDetails.cs">
+    <Compile Include="People\Controls\usPersonDetails.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="People\usPersonDetails.Designer.cs">
+    <Compile Include="People\Controls\usPersonDetails.Designer.cs">
       <DependentUpon>usPersonDetails.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Tests\ManageTestTypesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Tests\ManageTestTypesForm.Designer.cs">
+      <DependentUpon>ManageTestTypesForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Tests\UpdateTestTypeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Tests\UpdateTestTypeForm.Designer.cs">
+      <DependentUpon>UpdateTestTypeForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Users\ManageUserForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Users\ManageUserForm.Designer.cs">
+      <DependentUpon>ManageUserForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="ApplicationTypes\EditApplicationType.resx">
+      <DependentUpon>EditApplicationType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ApplicationTypes\ManageApplicationTypesForm.resx">
+      <DependentUpon>ManageApplicationTypesForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -127,13 +181,13 @@
     <EmbeddedResource Include="People\PersonDetailsForm.resx">
       <DependentUpon>PersonDetailsForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="People\usAddEditPersonInfo.resx">
+    <EmbeddedResource Include="People\Controls\usAddEditPersonInfo.resx">
       <DependentUpon>usAddEditPersonInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="People\usFilterPersonInfo.resx">
+    <EmbeddedResource Include="People\Controls\usFilterPersonInfo.resx">
       <DependentUpon>usFilterPersonInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="People\usPersonDetails.resx">
+    <EmbeddedResource Include="People\Controls\usPersonDetails.resx">
       <DependentUpon>usPersonDetails.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -146,6 +200,15 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="Tests\ManageTestTypesForm.resx">
+      <DependentUpon>ManageTestTypesForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Tests\UpdateTestTypeForm.resx">
+      <DependentUpon>UpdateTestTypeForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Users\ManageUserForm.resx">
+      <DependentUpon>ManageUserForm.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -165,9 +228,23 @@
       <Name>DVLD-BusinessLayer</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
   <ItemGroup>
     <Content Include="Resources\account_settings 64.png" />
+    <None Include="Resources\Manage People.png" />
+    <None Include="Resources\TestType 512.png" />
+    <None Include="Resources\edit 321.png" />
     <None Include="Resources\SearchPerson1.png" />
     <None Include="Resources\Sign Out 32.png" />
     <None Include="Resources\Password 32.png" />
@@ -194,6 +271,7 @@
     <None Include="Resources\AddPerson 321.png" />
     <Content Include="Resources\Address 32.png" />
     <Content Include="Resources\Application Types 512.png" />
+    <None Include="Resources\Application Types 5121.png" />
     <Content Include="Resources\Application Types 64.png" />
     <Content Include="Resources\Applications 64.png" />
     <None Include="Resources\Applications 641.png" />
@@ -209,7 +287,9 @@
     <None Include="Resources\Close 321.png" />
     <None Include="Resources\Close 322.png" />
     <Content Include="Resources\Close 64.png" />
+    <None Include="Resources\Close 641.png" />
     <Content Include="Resources\CloseBlack.png" />
+    <None Include="Resources\CloseBlack1.png" />
     <Content Include="Resources\closeBlack32.png" />
     <Content Include="Resources\Count 32.png" />
     <Content Include="Resources\Country 32.png" />
@@ -253,5 +333,6 @@
     <None Include="Resources\edit 32.png" />
     <None Include="Resources\send email 32.png" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

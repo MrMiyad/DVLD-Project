@@ -25,7 +25,7 @@ namespace DVLD.People
         }
 
 
-        private void _LoadAllPeople()
+        private void _RefreashPeopleList()
         {
             dgvPeople.DataSource = clsPerson.GetAllPeople();
 
@@ -91,21 +91,21 @@ namespace DVLD.People
         {
             PersonDetailsForm frm = new PersonDetailsForm((int)dgvPeople.CurrentRow.Cells[0].Value);
             frm.ShowDialog();
-            _LoadAllPeople();
+            _RefreashPeopleList();
         }
 
         private void addNewPersonToolStripMenuItem_Click(object sender, EventArgs e)
         {
             AddEditPersonInfoForm frm = new AddEditPersonInfoForm();
             frm.ShowDialog();
-            _LoadAllPeople();
+            _RefreashPeopleList();
         }
 
         private void editToolStripMenuItem_Click(object sender, EventArgs e)
         {
             AddEditPersonInfoForm frm = new AddEditPersonInfoForm((int)dgvPeople.CurrentRow.Cells[0].Value);
             frm.ShowDialog();
-            _LoadAllPeople();
+            _RefreashPeopleList();
         }
 
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
@@ -123,7 +123,7 @@ namespace DVLD.People
                     MessageBox.Show("Person was not Deleted because it has data linked to it.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
-            _LoadAllPeople();
+            _RefreashPeopleList();
         }
 
         private void sendEmailToolStripMenuItem_Click(object sender, EventArgs e)
@@ -220,7 +220,7 @@ namespace DVLD.People
         {
             PersonDetailsForm frm = new PersonDetailsForm((int)dgvPeople.CurrentRow.Cells[0].Value);
             frm.ShowDialog();
-            _LoadAllPeople();
+            _RefreashPeopleList();
 
         }
     }

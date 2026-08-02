@@ -1,10 +1,12 @@
-﻿using DVLD.Properties;
+﻿using DVLD.Global_Classes;
+using DVLD.Properties;
 using DVLDBusinessLayer;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -142,18 +144,55 @@ namespace DVLD.People
             this.Close();
         }
 
-        //private bool ValidateChildren()
-        //{
+        private bool _HandlePersonImage()
+        {
+            if (Person.ImagePath != pbPersonImage.ImageLocation)
+            {
 
-        //}
+                if (Person.ImagePath != "")
+                {
+                    try
+                    {
+                        File.Delete(Person.ImagePath);
+                    }
+                    catch (IOException)
+                    {
+
+                    }
+                }
+            }
+
+            if(pbPersonImage.ImageLocation != null)
+            {
+                string SourceImageFile = pbPersonImage.ImageLocation.ToString();
+
+                if (util.CopyImageToProjctImageFolder(ref SourceImageFile))
+                {
+                    pbPersonImage.ImageLocation = SourceImageFile;
+                    return true;
+                }
+                else
+                {
+                    MessageBox.Show("Image file is not saved.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
+
+            }
+
+            return true;
+        }
+                 
         private void btnSave_Click(object sender, EventArgs e)
         {
 
-            //if (!this.ValidateChildren())
-            //{
-            //    MessageBox.Show("Some fileds are not valide!, put the mouse over the red icon(s)", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            //    return;
-            //}
+            if (!this.ValidateChildren())
+            {
+                MessageBox.Show("Some fileds are not valide!, put the mouse over the red icon(s)", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (! _HandlePersonImage())
+                return;
 
             int NationalityCountryID = clsCountry.Find(combCountry.Text).CountryID;
 
@@ -214,7 +253,6 @@ namespace DVLD.People
             {
                 string SelectedFilePath = openFileDialog1.FileName;
                 pbPersonImage.ImageLocation = SelectedFilePath;
-                pbPersonImage.Load(SelectedFilePath);
                 llRemoveImage.Visible = true;
             }
         }

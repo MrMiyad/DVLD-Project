@@ -15,11 +15,7 @@ namespace DVLD.People
 {
     public partial class usPersonDetails : UserControl
     {
-        private int _PersonID = -1;
 
-        public int PersonID { get { return _PersonID; } }
-
-        
         private clsPerson _Person;
 
         public clsPerson SelectedPersonInfo { get { return _Person; } }
@@ -38,7 +34,8 @@ namespace DVLD.People
         {
             AddEditPersonInfoForm frm = new AddEditPersonInfoForm(_Person.PersonID);
             frm.ShowDialog();
-            LoadPerosnInfo(_PersonID);
+
+            LoadPerosnInfo(_Person.PersonID);
 
         }
 

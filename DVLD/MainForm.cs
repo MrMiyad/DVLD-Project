@@ -1,4 +1,6 @@
-﻿using DVLD.People;
+﻿using DVLD.ApplicationTypes;
+using DVLD.People;
+using DVLD.Tests;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -54,6 +56,24 @@ namespace DVLD
         private void asdfasdfToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void manageApplicationsTypesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            
+            ManageApplicationTypesForm frm = new ManageApplicationTypesForm();
+            frm.ShowDialog();
+        }
+
+        private void manageTestTypesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ManageTestTypesForm frm = new ManageTestTypesForm();
+            frm.ShowDialog();
+        }
+
+        private void signOutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }
