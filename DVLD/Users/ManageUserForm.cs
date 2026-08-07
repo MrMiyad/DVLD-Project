@@ -32,8 +32,6 @@ namespace DVLD.Users
             if (dgvUsers.Rows.Count > 0) 
             {
 
-                dgvUser.Columns[]
-            
             
             }
         }
