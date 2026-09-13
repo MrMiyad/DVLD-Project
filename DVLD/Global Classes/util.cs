@@ -13,7 +13,7 @@ namespace DVLD.Global_Classes
     {
         public static string GenerateGUID()
         {
-            Guid newGUID = new Guid();
+            Guid newGUID = Guid.NewGuid();
             return newGUID.ToString();
         }
 
@@ -64,7 +64,7 @@ namespace DVLD.Global_Classes
             catch (IOException e)
             {
                 MessageBox.Show("Error copying file: " + e.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
+                return false;
             }
 
             sourceFile = destinationFile;

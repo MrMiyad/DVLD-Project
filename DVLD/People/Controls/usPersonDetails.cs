@@ -15,6 +15,11 @@ namespace DVLD.People
 {
     public partial class usPersonDetails : UserControl
     {
+        private int _PersonID =-1;
+        public int PersonID
+        {
+            get { return _PersonID; }
+        }
 
         private clsPerson _Person;
 
@@ -41,6 +46,7 @@ namespace DVLD.People
 
         private void ResetPersonInfo()
         {
+            _PersonID = -1;
             labCountry.Text ="[???]";
             labName.Text = "[???]";
             labPersonID.Text = "[???]";
@@ -58,7 +64,7 @@ namespace DVLD.People
             if (_Person.Gendor == 0)
                 pbPersonImage.Image = Resources.Male_512;
             else
-                pbPersonImage.Image= Resources.Female_512;
+                pbPersonImage.Image= Resources.Female_512;  
 
             string ImagePath = _Person.ImagePath;
             if (ImagePath != "")
@@ -72,6 +78,7 @@ namespace DVLD.People
         private void _FillPersonInfo()
         {
             llEditPersonInfo.Visible = true;
+            _PersonID = _Person.PersonID;
             labPersonID.Text = _Person.PersonID.ToString(); 
             labCountry.Text = clsCountry.Find( _Person.CountryInfo.CountryID).CountryName;
             labName.Text = _Person.FullName;
@@ -88,11 +95,11 @@ namespace DVLD.People
         }
         public void LoadPerosnInfo(int PersonID)
         {
-
+            ResetPersonInfo();
             _Person = clsPerson.Find(PersonID);
             if(_Person == null)
             {
-                ResetPersonInfo();
+
                 MessageBox.Show("No Person with PersonID = " + PersonID.ToString(),"Error",MessageBoxButtons.OK,MessageBoxIcon.Error);
                 return;
             }
@@ -109,7 +116,7 @@ namespace DVLD.People
             if (_Person == null)
             {
                 ResetPersonInfo();
-                MessageBox.Show("No Person with PersonID = " + NationalNo, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("No Person with National No = " + NationalNo, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 

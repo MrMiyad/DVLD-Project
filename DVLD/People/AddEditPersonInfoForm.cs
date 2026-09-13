@@ -16,6 +16,10 @@ namespace DVLD.People
 {
     public partial class AddEditPersonInfoForm : Form
     {
+        public delegate void DataBackHandler(object sender, int PersonID);
+
+        public event DataBackHandler DataBack;
+
         public enum enMode { AddNew =0,Update =1 }
 
         public enum enGendor { Male =0,Female =1 }
@@ -173,7 +177,7 @@ namespace DVLD.People
                 }
                 else
                 {
-                    MessageBox.Show("Image file is not saved.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Error Copying Image File", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
 
@@ -225,7 +229,7 @@ namespace DVLD.People
                 labTitle.Text = "Update Person";
                 MessageBox.Show("Data saved successfully","Saved",MessageBoxButtons.OK,MessageBoxIcon.Information);
             
-                //DataBack?.inInvoke(this,Person.PersonID);
+                DataBack?.Invoke(this,Person.PersonID);
             }
             else
                 MessageBox.Show("Data is not saved successfully", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);

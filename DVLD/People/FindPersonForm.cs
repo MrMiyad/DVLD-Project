@@ -14,7 +14,7 @@ namespace DVLD.People
     {
         public delegate void DataBackEventHandler(object sender, int PersonID);
 
-   //     public event DataBackEventHandler DataBack;
+       public event DataBackEventHandler DataBack;
         public FindPersonForm()
         {
             InitializeComponent();
@@ -27,7 +27,7 @@ namespace DVLD.People
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-      //      DataBack?.Invoke(this, usFilterPersonInfo1.PersonID);
+            DataBack?.Invoke(this, usFilterPersonInfo1.PersonID);
         }
     }
 }

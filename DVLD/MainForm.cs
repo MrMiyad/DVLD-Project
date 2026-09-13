@@ -1,6 +1,10 @@
-﻿using DVLD.ApplicationTypes;
+﻿using DVLD.Applications.New_Local_Licenss;
+using DVLD.ApplicationTypes;
+using DVLD.Drivers;
+using DVLD.Global_Classes;
 using DVLD.People;
 using DVLD.Tests;
+using DVLD.Users;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -17,12 +21,16 @@ namespace DVLD
 {
     public partial class MainForm : Form
     {
+        Form LoginForm;
+        public MainForm(Form loginForm)
+        {
+            InitializeComponent();
+            LoginForm = loginForm;
+        }
         public MainForm()
         {
             InitializeComponent();
-
         }
-
         private void MainForm_Load(object sender, EventArgs e)
         {
 
@@ -73,7 +81,45 @@ namespace DVLD
 
         private void signOutToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            clsGlobal.CurrentUser = null;
+            LoginForm.Show();
             this.Close();
+        }
+
+        private void menuUsers_Click(object sender, EventArgs e)
+        {
+            ManageUserForm frm = new ManageUserForm();
+            frm.ShowDialog();
+        }
+
+        private void currentUserInfoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            UserInfoForm frm = new UserInfoForm(clsGlobal.CurrentUser.UserID);
+            frm.ShowDialog();
+        }
+
+        private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ChangePasswordForm frm = new ChangePasswordForm(clsGlobal.CurrentUser.UserID);
+            frm.ShowDialog();
+        }
+
+        private void lToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ManageLocalDrivingLicenseAppForm frm = new ManageLocalDrivingLicenseAppForm();
+            frm.ShowDialog();
+        }
+
+        private void localLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            NewUpdateLocalDriverLicense frm = new NewUpdateLocalDriverLicense();
+            frm.ShowDialog();
+        }
+
+        private void menuDrivers_Click(object sender, EventArgs e)
+        {
+            ManageDriversForm frm = new ManageDriversForm();
+            frm.Show();
         }
     }
 }

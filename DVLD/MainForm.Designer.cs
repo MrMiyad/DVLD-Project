@@ -125,6 +125,7 @@
             this.localLicenseToolStripMenuItem.Name = "localLicenseToolStripMenuItem";
             this.localLicenseToolStripMenuItem.Size = new System.Drawing.Size(372, 40);
             this.localLicenseToolStripMenuItem.Text = "Local License";
+            this.localLicenseToolStripMenuItem.Click += new System.EventHandler(this.localLicenseToolStripMenuItem_Click);
             // 
             // internationalLicenseToolStripMenuItem
             // 
@@ -188,6 +189,7 @@
             this.lToolStripMenuItem.Name = "lToolStripMenuItem";
             this.lToolStripMenuItem.Size = new System.Drawing.Size(542, 40);
             this.lToolStripMenuItem.Text = "Local Driving License Applications";
+            this.lToolStripMenuItem.Click += new System.EventHandler(this.lToolStripMenuItem_Click);
             // 
             // internationalDrivingLicenseToolStripMenuItem
             // 
@@ -246,6 +248,7 @@
             this.menuDrivers.Name = "menuDrivers";
             this.menuDrivers.Size = new System.Drawing.Size(186, 68);
             this.menuDrivers.Text = "Drivers";
+            this.menuDrivers.Click += new System.EventHandler(this.menuDrivers_Click);
             // 
             // menuUsers
             // 
@@ -257,6 +260,7 @@
             this.menuUsers.Name = "menuUsers";
             this.menuUsers.Size = new System.Drawing.Size(164, 68);
             this.menuUsers.Text = "Users";
+            this.menuUsers.Click += new System.EventHandler(this.menuUsers_Click);
             // 
             // menuAccountSettings
             // 
@@ -279,6 +283,7 @@
             this.currentUserInfoToolStripMenuItem.Name = "currentUserInfoToolStripMenuItem";
             this.currentUserInfoToolStripMenuItem.Size = new System.Drawing.Size(330, 40);
             this.currentUserInfoToolStripMenuItem.Text = "Current User Info";
+            this.currentUserInfoToolStripMenuItem.Click += new System.EventHandler(this.currentUserInfoToolStripMenuItem_Click);
             // 
             // changePasswordToolStripMenuItem
             // 
@@ -286,6 +291,7 @@
             this.changePasswordToolStripMenuItem.Name = "changePasswordToolStripMenuItem";
             this.changePasswordToolStripMenuItem.Size = new System.Drawing.Size(330, 40);
             this.changePasswordToolStripMenuItem.Text = "Change Password";
+            this.changePasswordToolStripMenuItem.Click += new System.EventHandler(this.changePasswordToolStripMenuItem_Click);
             // 
             // signOutToolStripMenuItem
             // 

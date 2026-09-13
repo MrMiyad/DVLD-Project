@@ -19,6 +19,14 @@ namespace DVLDBusinessLayer
         public float Fees { get; set; }
 
 
+        public clsApplicationType()
+        {
+            this.ID = -1;
+            this.Title = "";
+            this.Fees = -1;
+            _Mode = enMode.AddNew;
+        }
+
         private clsApplicationType(int ID, string Title, float Fees)
         {
             this.ID = ID;

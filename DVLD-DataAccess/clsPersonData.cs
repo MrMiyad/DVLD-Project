@@ -156,7 +156,7 @@ INNER JOIN Countries
 
             SqlCommand command = new SqlCommand(query, connection);
 
-            command.Parameters.AddWithValue("@NationalNo", PersonID);
+            command.Parameters.AddWithValue("@NationalNo", NationalNo);
 
             try
             {

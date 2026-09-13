@@ -28,37 +28,74 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.usPersonDetails1 = new DVLD.People.usPersonDetails();
             this.groupboxFilter = new System.Windows.Forms.GroupBox();
+            this.btnAddPerson = new System.Windows.Forms.Button();
+            this.btnFind = new System.Windows.Forms.Button();
+            this.txtFilter = new System.Windows.Forms.TextBox();
+            this.combFilterPerson = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.button1 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
+            this.usPersonDetails1 = new DVLD.People.usPersonDetails();
             this.groupboxFilter.SuspendLayout();
             this.SuspendLayout();
             // 
-            // usPersonDetails1
-            // 
-            this.usPersonDetails1.Location = new System.Drawing.Point(16, 135);
-            this.usPersonDetails1.Name = "usPersonDetails1";
-            this.usPersonDetails1.Size = new System.Drawing.Size(987, 357);
-            this.usPersonDetails1.TabIndex = 0;
-            // 
             // groupboxFilter
             // 
-            this.groupboxFilter.Controls.Add(this.button2);
-            this.groupboxFilter.Controls.Add(this.button1);
-            this.groupboxFilter.Controls.Add(this.textBox1);
-            this.groupboxFilter.Controls.Add(this.comboBox1);
+            this.groupboxFilter.Controls.Add(this.btnAddPerson);
+            this.groupboxFilter.Controls.Add(this.btnFind);
+            this.groupboxFilter.Controls.Add(this.txtFilter);
+            this.groupboxFilter.Controls.Add(this.combFilterPerson);
             this.groupboxFilter.Controls.Add(this.label1);
-            this.groupboxFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.groupboxFilter.Font = new System.Drawing.Font("Microsoft Tai Le", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupboxFilter.Location = new System.Drawing.Point(27, 18);
             this.groupboxFilter.Name = "groupboxFilter";
             this.groupboxFilter.Size = new System.Drawing.Size(966, 106);
             this.groupboxFilter.TabIndex = 1;
             this.groupboxFilter.TabStop = false;
             this.groupboxFilter.Text = "Filter";
+            // 
+            // btnAddPerson
+            // 
+            this.btnAddPerson.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnAddPerson.Image = global::DVLD.Properties.Resources.AddPerson_321;
+            this.btnAddPerson.Location = new System.Drawing.Point(660, 39);
+            this.btnAddPerson.Name = "btnAddPerson";
+            this.btnAddPerson.Size = new System.Drawing.Size(53, 38);
+            this.btnAddPerson.TabIndex = 4;
+            this.btnAddPerson.UseVisualStyleBackColor = true;
+            this.btnAddPerson.Click += new System.EventHandler(this.btnAddPerson_Click);
+            // 
+            // btnFind
+            // 
+            this.btnFind.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnFind.Image = global::DVLD.Properties.Resources.SearchPerson1;
+            this.btnFind.Location = new System.Drawing.Point(601, 40);
+            this.btnFind.Name = "btnFind";
+            this.btnFind.Size = new System.Drawing.Size(53, 37);
+            this.btnFind.TabIndex = 3;
+            this.btnFind.UseVisualStyleBackColor = true;
+            this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
+            // 
+            // txtFilter
+            // 
+            this.txtFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtFilter.Location = new System.Drawing.Point(345, 44);
+            this.txtFilter.Name = "txtFilter";
+            this.txtFilter.Size = new System.Drawing.Size(233, 27);
+            this.txtFilter.TabIndex = 2;
+            this.txtFilter.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtFilter_KeyPress);
+            // 
+            // combFilterPerson
+            // 
+            this.combFilterPerson.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.combFilterPerson.FormattingEnabled = true;
+            this.combFilterPerson.Items.AddRange(new object[] {
+            "Person ID",
+            "National No"});
+            this.combFilterPerson.Location = new System.Drawing.Point(129, 44);
+            this.combFilterPerson.Name = "combFilterPerson";
+            this.combFilterPerson.Size = new System.Drawing.Size(197, 33);
+            this.combFilterPerson.TabIndex = 1;
+            this.combFilterPerson.SelectedIndexChanged += new System.EventHandler(this.combFilterPerson_SelectedIndexChanged);
             // 
             // label1
             // 
@@ -70,50 +107,18 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Find By:";
             // 
-            // comboBox1
+            // usPersonDetails1
             // 
-            this.comboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Items.AddRange(new object[] {
-            "Person ID",
-            "National No"});
-            this.comboBox1.Location = new System.Drawing.Point(129, 44);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(197, 26);
-            this.comboBox1.TabIndex = 1;
-            // 
-            // textBox1
-            // 
-            this.textBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox1.Location = new System.Drawing.Point(345, 44);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(233, 27);
-            this.textBox1.TabIndex = 2;
-            // 
-            // button1
-            // 
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.button1.Image = global::DVLD.Properties.Resources.SearchPerson1;
-            this.button1.Location = new System.Drawing.Point(604, 40);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(50, 35);
-            this.button1.TabIndex = 3;
-            this.button1.UseVisualStyleBackColor = true;
-            // 
-            // button2
-            // 
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.button2.Image = global::DVLD.Properties.Resources.AddPerson_321;
-            this.button2.Location = new System.Drawing.Point(660, 39);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(50, 35);
-            this.button2.TabIndex = 4;
-            this.button2.UseVisualStyleBackColor = true;
+            this.usPersonDetails1.Location = new System.Drawing.Point(16, 135);
+            this.usPersonDetails1.Name = "usPersonDetails1";
+            this.usPersonDetails1.Size = new System.Drawing.Size(987, 357);
+            this.usPersonDetails1.TabIndex = 0;
             // 
             // usFilterPersonInfo
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.White;
             this.Controls.Add(this.groupboxFilter);
             this.Controls.Add(this.usPersonDetails1);
             this.Name = "usFilterPersonInfo";
@@ -130,9 +135,9 @@
         private usPersonDetails usPersonDetails1;
         private System.Windows.Forms.GroupBox groupboxFilter;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.ComboBox comboBox1;
-        private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Button btnFind;
+        private System.Windows.Forms.TextBox txtFilter;
+        private System.Windows.Forms.ComboBox combFilterPerson;
+        private System.Windows.Forms.Button btnAddPerson;
     }
 }

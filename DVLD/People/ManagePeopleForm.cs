@@ -147,6 +147,7 @@ namespace DVLD.People
 
         private void txtFilter_TextChanged(object sender, EventArgs e)
         {
+            
             string FilterColumn = "";
             switch (comboFilter.Text.Trim())
             {
@@ -187,6 +188,7 @@ namespace DVLD.People
                     FilterColumn = "None";
                     break;
             }
+
                     if (txtFilter.Text.Trim()== "" || FilterColumn == "None")
                     {
                         _dtPeople.DefaultView.RowFilter = "";

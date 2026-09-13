@@ -14,15 +14,13 @@ namespace DVLDBusinessLayer
 
         public enum enMode { AddNew = 0, Update = 1 };
         enMode _Mode = enMode.AddNew;
-
-        public enum enActive { NotActive = 0, Active = 1 };
         public int UserID { get; set; }
         public string UserName { get; set; }
         public string Password { get; set; }
-        public clsUser.enActive IsActive { get; set; }
+        public bool IsActive { get; set; }
 
         public int PersonID { get; set; }
-        public clsPerson PersonInfo { get; set; }
+        public clsPerson PersonInfo;
 
         public clsUser()
 
@@ -31,13 +29,13 @@ namespace DVLDBusinessLayer
             this.UserID = -1;
             this.UserName = "";
             this.Password = "";
-            this.IsActive = enActive.Active;
+            this.IsActive = true;
             _Mode = enMode.AddNew;
 
         }
 
         private clsUser(int UserID, string UserName, string Password,
-           int PersonID, enActive IsActive)
+           int PersonID, bool IsActive)
 
         {
             this.PersonID = PersonID;
@@ -54,7 +52,7 @@ namespace DVLDBusinessLayer
         {
 
             this.UserID = clsUserData.AddNewUser(this.UserName, this.Password,
-                this.PersonID,this.IsActive==enActive.Active ? true:false);
+                this.PersonID,this.IsActive);
 
             return (this.UserID != -1);
         }
@@ -62,11 +60,11 @@ namespace DVLDBusinessLayer
         private bool _UpdateUser()
         {
             return clsUserData.UpdateUser( this.UserID,  this.UserName,  this.Password,
-                 this.PersonID,  this.IsActive == enActive.Active?true:false);
+                 this.PersonID,  this.IsActive);
 
         }
 
-        public static clsUser Find(int UserID)
+        public static clsUser FindByUserID(int UserID)
         {
 
 
@@ -78,29 +76,48 @@ namespace DVLDBusinessLayer
             if (clsUserData.GetUserInfoByID(UserID, ref UserName, ref Password,
                 ref PersonID, ref IsActive))
                 return new clsUser(UserID, UserName, Password, PersonID,
-                IsActive ? enActive.Active : enActive.NotActive);
+                IsActive);
 
             else
                 return null;
         }
 
-        public static clsUser Find(string UserName)
+        public static clsUser FindByPersonID(int PersonID)
         {
 
             int UserID = -1;
-            int PersonID = -1;
+            string UserName = "";
             string Password = "";
 
             bool IsActive = false;
 
-            if (clsUserData.GetUserInfoByName(ref UserID, UserName, ref Password,
-                ref PersonID, ref IsActive))
+            if (clsUserData.GetUserInfoByPersonID(PersonID, ref UserName, ref Password,
+                ref UserID, ref IsActive))
                 return new clsUser(UserID, UserName, Password, PersonID,
-                IsActive ? enActive.Active : enActive.NotActive);
+                IsActive);
 
             else
                 return null;
         }
+
+
+        public static clsUser FindByUserNameAndPassword(string UserName,string Password)
+        {
+
+
+            int PersonID = -1;
+            bool IsActive = false;
+            int UserID = -1;
+
+            if (clsUserData.GetUserInfoByUserNameAndPassword( UserName, Password, ref PersonID , 
+                ref UserID, ref IsActive))
+                return new clsUser(UserID, UserName, Password, PersonID,
+                IsActive);
+
+            else
+                return null;
+        }
+
         public bool Save()
         {
 
@@ -128,9 +145,9 @@ namespace DVLDBusinessLayer
             return false;
         }
 
-        public static bool DeleteUser(int PersonID)
+        public static bool DeleteUser(int UserID)
         {
-            return clsUserData.DeleteUser(PersonID);
+            return clsUserData.DeleteUser(UserID);
         }
 
         public static int GetCountUsers()
@@ -142,22 +159,18 @@ namespace DVLDBusinessLayer
             return clsUserData.GetAllUsers();
         }
 
-        public static bool Login(string Username,string Password,ref clsUser _User)
-        {
-            if(IsUserExist(Username, Password))
-            {
-                _User = clsUser.Find(Username);
 
-                if (_User.IsActive == clsUser.enActive.Active)
-                    return true;
-                else
-                    return false;
-            }
-            return false;
-        }
-        public static bool IsUserExist(string username, string password)
+        public static bool IsUserExist(int UserID)
         {
-            return clsUserData.IsUserExist(username, password);
+            return clsUserData.IsUserExist(UserID);
+        }
+        public static bool IsUserExist(string UserName)
+        {
+            return clsUserData.IsUserExist(UserName);
+        }
+        public static bool IsUserExistForPersonID(int PersonID)
+        {
+            return clsUserData.IsUserExistForPersonID(PersonID);
         }
     }
 }

@@ -31,16 +31,34 @@ namespace DVLD
                 errorProvider1.SetError(btnLogin, null);
             }
 
-            clsUser User = new clsUser();
+            clsUser User = clsUser.FindByUserNameAndPassword(txtUsername.Text.Trim(),txtPassword.Text.Trim());
 
-            if (clsUser.Login(txtUsername.Text.Trim(), txtPassword.Text.Trim(),ref User))
+            if (User != null)
             {
+                if (chkRemenberMe.Checked)
+                {
+                    clsGlobal.RememberUserNameAndPassword(txtUsername.Text.Trim(), txtPassword.Text.Trim());
+                }
+                else
+                {
+                    clsGlobal.RememberUserNameAndPassword("", "");
+
+                }
+                if (!User.IsActive)
+                {
+                    txtUsername.Focus();
+                    MessageBox.Show("Your accound is not Active, Contact Admin.", "In Active Account", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
                 clsGlobal.CurrentUser = User;
-                MainForm mainForm = new MainForm();
-                mainForm.ShowDialog();
+                MainForm Mainfrm = new MainForm(this);
+                this.Hide();
+                Mainfrm.Show();
             }
             else
             {
+                txtUsername.Focus();
                 MessageBox.Show("Invalid username or password.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             
@@ -75,9 +93,27 @@ namespace DVLD
             }
         }
 
-        private void pictureBox1_Click(object sender, EventArgs e)
+
+        private void LoginForm_Load(object sender, EventArgs e)
+        {
+            string UserName = "";
+            string Password = "";
+            if (clsGlobal.GetStoredCredential( ref UserName,ref Password))
+            {
+                txtUsername.Text = UserName;
+                txtPassword.Text = Password;
+                chkRemenberMe.Checked = true;
+            }
+            else
+            chkRemenberMe.Checked = false;
+
+        }
+
+
+        private void pictureBox1_Click_(object sender, EventArgs e)
         {
             this.Close();
+
         }
     }
 }

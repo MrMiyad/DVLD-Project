@@ -30,17 +30,17 @@
         {
             this.components = new System.ComponentModel.Container();
             this.dgvApplicationTypes = new System.Windows.Forms.DataGridView();
+            this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.updateFeesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.labCountApplicationTypes = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.TitlePersonDetails = new System.Windows.Forms.Label();
-            this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.TitlePersonDetails = new System.Windows.Forms.Label();
             this.btnClose = new System.Windows.Forms.Button();
-            this.updateFeesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)(this.dgvApplicationTypes)).BeginInit();
-            this.panel1.SuspendLayout();
             this.contextMenuStrip1.SuspendLayout();
+            this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -61,6 +61,24 @@
             this.dgvApplicationTypes.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvApplicationTypes.Size = new System.Drawing.Size(654, 334);
             this.dgvApplicationTypes.TabIndex = 0;
+            // 
+            // contextMenuStrip1
+            // 
+            this.contextMenuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.updateFeesToolStripMenuItem});
+            this.contextMenuStrip1.Name = "contextMenuStrip1";
+            this.contextMenuStrip1.Size = new System.Drawing.Size(262, 34);
+            this.contextMenuStrip1.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip1_Opening);
+            // 
+            // updateFeesToolStripMenuItem
+            // 
+            this.updateFeesToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI Semibold", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.updateFeesToolStripMenuItem.Image = global::DVLD.Properties.Resources.edit_321;
+            this.updateFeesToolStripMenuItem.Name = "updateFeesToolStripMenuItem";
+            this.updateFeesToolStripMenuItem.Size = new System.Drawing.Size(261, 30);
+            this.updateFeesToolStripMenuItem.Text = "Edit Application Type";
+            this.updateFeesToolStripMenuItem.Click += new System.EventHandler(this.updateFeesToolStripMenuItem_Click);
             // 
             // labCountApplicationTypes
             // 
@@ -95,6 +113,16 @@
             this.panel1.Size = new System.Drawing.Size(744, 191);
             this.panel1.TabIndex = 84;
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::DVLD.Properties.Resources.Application_Types_512;
+            this.pictureBox1.Location = new System.Drawing.Point(265, 18);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(207, 99);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 84;
+            this.pictureBox1.TabStop = false;
+            // 
             // TitlePersonDetails
             // 
             this.TitlePersonDetails.AutoSize = true;
@@ -105,25 +133,6 @@
             this.TitlePersonDetails.Size = new System.Drawing.Size(509, 52);
             this.TitlePersonDetails.TabIndex = 83;
             this.TitlePersonDetails.Text = "Manage Application Types";
-            // 
-            // contextMenuStrip1
-            // 
-            this.contextMenuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.updateFeesToolStripMenuItem});
-            this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(262, 62);
-            this.contextMenuStrip1.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip1_Opening);
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::DVLD.Properties.Resources.Application_Types_512;
-            this.pictureBox1.Location = new System.Drawing.Point(265, 18);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(207, 99);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 84;
-            this.pictureBox1.TabStop = false;
             // 
             // btnClose
             // 
@@ -140,15 +149,6 @@
             this.btnClose.Text = "Close";
             this.btnClose.UseVisualStyleBackColor = false;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
-            // 
-            // updateFeesToolStripMenuItem
-            // 
-            this.updateFeesToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI Semibold", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.updateFeesToolStripMenuItem.Image = global::DVLD.Properties.Resources.edit_321;
-            this.updateFeesToolStripMenuItem.Name = "updateFeesToolStripMenuItem";
-            this.updateFeesToolStripMenuItem.Size = new System.Drawing.Size(261, 30);
-            this.updateFeesToolStripMenuItem.Text = "Edit Application Type";
-            this.updateFeesToolStripMenuItem.Click += new System.EventHandler(this.updateFeesToolStripMenuItem_Click);
             // 
             // ManageApplicationTypesForm
             // 
@@ -167,9 +167,9 @@
             this.Text = "ManageApplicationTypesForm";
             this.Load += new System.EventHandler(this.ManageApplicationTypesForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvApplicationTypes)).EndInit();
+            this.contextMenuStrip1.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            this.contextMenuStrip1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
