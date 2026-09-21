@@ -48,6 +48,7 @@ namespace DVLD.Applications.New_Local_Licenss
             labApplicationID.Text = Application.ApplicationID.ToString();
             labStatus.Text = Application.StatusText;
             labFees.Text = Application.PaidFees.ToString();
+            lbApplicationType.Text = Application.ApplicationType.Title;
             labApplicant.Text = Application.PersonInfo.FullName;
             labDate.Text = Application.ApplicationDate.ToShortDateString();
             labStatusDate.Text = Application.LastStatusDate.ToShortDateString();

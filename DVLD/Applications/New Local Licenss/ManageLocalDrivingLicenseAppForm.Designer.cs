@@ -74,7 +74,8 @@
             "National No",
             "Full Name",
             "Status"});
-            this.cbFilterBy.Location = new System.Drawing.Point(127, 280);
+            this.cbFilterBy.Location = new System.Drawing.Point(127, 281);
+            this.cbFilterBy.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cbFilterBy.Name = "cbFilterBy";
             this.cbFilterBy.Size = new System.Drawing.Size(209, 24);
             this.cbFilterBy.TabIndex = 120;
@@ -87,6 +88,7 @@
             this.panel1.Controls.Add(this.TitlePersonDetails);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1229, 241);
             this.panel1.TabIndex = 121;
@@ -95,8 +97,9 @@
             // 
             this.pictureBox1.Image = global::DVLD.Properties.Resources.Applications1;
             this.pictureBox1.Location = new System.Drawing.Point(427, 12);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(302, 171);
+            this.pictureBox1.Size = new System.Drawing.Size(301, 171);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 85;
             this.pictureBox1.TabStop = false;
@@ -118,6 +121,7 @@
             this.txtFilter.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtFilter.Location = new System.Drawing.Point(349, 279);
+            this.txtFilter.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtFilter.Name = "txtFilter";
             this.txtFilter.Size = new System.Drawing.Size(249, 27);
             this.txtFilter.TabIndex = 124;
@@ -128,7 +132,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.8F);
-            this.label2.Location = new System.Drawing.Point(18, 276);
+            this.label2.Location = new System.Drawing.Point(19, 276);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(98, 26);
             this.label2.TabIndex = 123;
@@ -142,6 +146,7 @@
             this.dgvListLocalDrivingLicenseApplication.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvListLocalDrivingLicenseApplication.ContextMenuStrip = this.cmdApplication;
             this.dgvListLocalDrivingLicenseApplication.Location = new System.Drawing.Point(23, 319);
+            this.dgvListLocalDrivingLicenseApplication.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvListLocalDrivingLicenseApplication.Name = "dgvListLocalDrivingLicenseApplication";
             this.dgvListLocalDrivingLicenseApplication.ReadOnly = true;
             this.dgvListLocalDrivingLicenseApplication.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
@@ -149,7 +154,7 @@
             this.dgvListLocalDrivingLicenseApplication.RowTemplate.Height = 24;
             this.dgvListLocalDrivingLicenseApplication.ScrollBars = System.Windows.Forms.ScrollBars.None;
             this.dgvListLocalDrivingLicenseApplication.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvListLocalDrivingLicenseApplication.Size = new System.Drawing.Size(1194, 334);
+            this.dgvListLocalDrivingLicenseApplication.Size = new System.Drawing.Size(1195, 334);
             this.dgvListLocalDrivingLicenseApplication.TabIndex = 125;
             // 
             // cmdApplication
@@ -239,6 +244,7 @@
             this.schedulvisiontestToolStripMenuItem.Name = "schedulvisiontestToolStripMenuItem";
             this.schedulvisiontestToolStripMenuItem.Size = new System.Drawing.Size(267, 30);
             this.schedulvisiontestToolStripMenuItem.Text = "Schedule Vision Test";
+            this.schedulvisiontestToolStripMenuItem.Click += new System.EventHandler(this.schedulvisiontestToolStripMenuItem_Click);
             // 
             // scheduleWrittenTestToolStripMenuItem
             // 
@@ -246,6 +252,7 @@
             this.scheduleWrittenTestToolStripMenuItem.Name = "scheduleWrittenTestToolStripMenuItem";
             this.scheduleWrittenTestToolStripMenuItem.Size = new System.Drawing.Size(267, 30);
             this.scheduleWrittenTestToolStripMenuItem.Text = "Schedule Written Test";
+            this.scheduleWrittenTestToolStripMenuItem.Click += new System.EventHandler(this.scheduleWrittenTestToolStripMenuItem_Click);
             // 
             // scheduleStreetTestToolStripMenuItem
             // 
@@ -253,6 +260,7 @@
             this.scheduleStreetTestToolStripMenuItem.Name = "scheduleStreetTestToolStripMenuItem";
             this.scheduleStreetTestToolStripMenuItem.Size = new System.Drawing.Size(267, 30);
             this.scheduleStreetTestToolStripMenuItem.Text = "Schedule Street Test";
+            this.scheduleStreetTestToolStripMenuItem.Click += new System.EventHandler(this.scheduleStreetTestToolStripMenuItem_Click);
             // 
             // toolStripSeparator4
             // 
@@ -297,7 +305,7 @@
             this.RecordsListApp.AutoSize = true;
             this.RecordsListApp.Font = new System.Drawing.Font("Microsoft PhagsPa", 12F, System.Drawing.FontStyle.Bold);
             this.RecordsListApp.ForeColor = System.Drawing.Color.Black;
-            this.RecordsListApp.Location = new System.Drawing.Point(150, 674);
+            this.RecordsListApp.Location = new System.Drawing.Point(149, 674);
             this.RecordsListApp.Name = "RecordsListApp";
             this.RecordsListApp.Size = new System.Drawing.Size(24, 26);
             this.RecordsListApp.TabIndex = 127;
@@ -308,7 +316,7 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft PhagsPa", 12F, System.Drawing.FontStyle.Bold);
             this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.Location = new System.Drawing.Point(18, 674);
+            this.label1.Location = new System.Drawing.Point(19, 674);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(116, 26);
             this.label1.TabIndex = 126;
@@ -319,8 +327,9 @@
             this.btnAddApplication.BackColor = System.Drawing.Color.White;
             this.btnAddApplication.Image = global::DVLD.Properties.Resources.New_Application_64;
             this.btnAddApplication.Location = new System.Drawing.Point(1123, 247);
+            this.btnAddApplication.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnAddApplication.Name = "btnAddApplication";
-            this.btnAddApplication.Size = new System.Drawing.Size(94, 66);
+            this.btnAddApplication.Size = new System.Drawing.Size(93, 66);
             this.btnAddApplication.TabIndex = 128;
             this.btnAddApplication.UseVisualStyleBackColor = false;
             this.btnAddApplication.Click += new System.EventHandler(this.btnAddApplication_Click);
@@ -333,7 +342,8 @@
             this.btnClose.ForeColor = System.Drawing.Color.Black;
             this.btnClose.Image = global::DVLD.Properties.Resources.Close_321;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(1046, 662);
+            this.btnClose.Location = new System.Drawing.Point(1045, 662);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(171, 52);
             this.btnClose.TabIndex = 122;
@@ -346,7 +356,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1229, 728);
+            this.ClientSize = new System.Drawing.Size(1229, 729);
             this.Controls.Add(this.btnAddApplication);
             this.Controls.Add(this.RecordsListApp);
             this.Controls.Add(this.label1);
@@ -357,6 +367,7 @@
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.cbFilterBy);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "ManageLocalDrivingLicenseAppForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Local Driving License AppForm";

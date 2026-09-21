@@ -28,12 +28,16 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.TitleManageDrivers = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.TitleManageDrivers = new System.Windows.Forms.Label();
             this.RecordsListDrivers = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.dgvListDrivers = new System.Windows.Forms.DataGridView();
+            this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.showPersonInfoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.shoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.txtFilter = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.btnClose = new System.Windows.Forms.Button();
@@ -41,6 +45,7 @@
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvListDrivers)).BeginInit();
+            this.contextMenuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -50,9 +55,21 @@
             this.panel1.Controls.Add(this.TitleManageDrivers);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1146, 241);
+            this.panel1.Size = new System.Drawing.Size(1147, 241);
             this.panel1.TabIndex = 122;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::DVLD.Properties.Resources.People_512;
+            this.pictureBox1.Location = new System.Drawing.Point(399, 12);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(311, 160);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 85;
+            this.pictureBox1.TabStop = false;
             // 
             // TitleManageDrivers
             // 
@@ -64,16 +81,6 @@
             this.TitleManageDrivers.Size = new System.Drawing.Size(271, 44);
             this.TitleManageDrivers.TabIndex = 83;
             this.TitleManageDrivers.Text = "Manage Drivers";
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::DVLD.Properties.Resources.People_512;
-            this.pictureBox1.Location = new System.Drawing.Point(399, 12);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(311, 160);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 85;
-            this.pictureBox1.TabStop = false;
             // 
             // RecordsListDrivers
             // 
@@ -103,7 +110,10 @@
             this.dgvListDrivers.AllowUserToDeleteRows = false;
             this.dgvListDrivers.BackgroundColor = System.Drawing.Color.White;
             this.dgvListDrivers.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvListDrivers.Location = new System.Drawing.Point(26, 288);
+            this.dgvListDrivers.ContextMenuStrip = this.contextMenuStrip1;
+            this.dgvListDrivers.Location = new System.Drawing.Point(27, 288);
+            this.dgvListDrivers.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.dgvListDrivers.MultiSelect = false;
             this.dgvListDrivers.Name = "dgvListDrivers";
             this.dgvListDrivers.ReadOnly = true;
             this.dgvListDrivers.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
@@ -114,12 +124,37 @@
             this.dgvListDrivers.Size = new System.Drawing.Size(1089, 334);
             this.dgvListDrivers.TabIndex = 132;
             // 
+            // contextMenuStrip1
+            // 
+            this.contextMenuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.showPersonInfoToolStripMenuItem,
+            this.shoToolStripMenuItem});
+            this.contextMenuStrip1.Name = "contextMenuStrip1";
+            this.contextMenuStrip1.Size = new System.Drawing.Size(269, 56);
+            // 
+            // showPersonInfoToolStripMenuItem
+            // 
+            this.showPersonInfoToolStripMenuItem.Image = global::DVLD.Properties.Resources.PersonDetails_32;
+            this.showPersonInfoToolStripMenuItem.Name = "showPersonInfoToolStripMenuItem";
+            this.showPersonInfoToolStripMenuItem.Size = new System.Drawing.Size(268, 26);
+            this.showPersonInfoToolStripMenuItem.Text = "Show Person Info";
+            this.showPersonInfoToolStripMenuItem.Click += new System.EventHandler(this.showPersonInfoToolStripMenuItem_Click);
+            // 
+            // shoToolStripMenuItem
+            // 
+            this.shoToolStripMenuItem.Image = global::DVLD.Properties.Resources.PersonDetails_32;
+            this.shoToolStripMenuItem.Name = "shoToolStripMenuItem";
+            this.shoToolStripMenuItem.Size = new System.Drawing.Size(268, 26);
+            this.shoToolStripMenuItem.Text = "Show Person License History";
+            // 
             // txtFilter
             // 
             this.txtFilter.BackColor = System.Drawing.Color.White;
             this.txtFilter.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtFilter.Location = new System.Drawing.Point(357, 255);
+            this.txtFilter.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtFilter.Name = "txtFilter";
             this.txtFilter.Size = new System.Drawing.Size(249, 27);
             this.txtFilter.TabIndex = 131;
@@ -131,7 +166,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.8F);
-            this.label2.Location = new System.Drawing.Point(26, 252);
+            this.label2.Location = new System.Drawing.Point(27, 252);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(98, 26);
             this.label2.TabIndex = 130;
@@ -146,6 +181,7 @@
             this.btnClose.Image = global::DVLD.Properties.Resources.Close_321;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnClose.Location = new System.Drawing.Point(944, 629);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(171, 52);
             this.btnClose.TabIndex = 129;
@@ -164,6 +200,7 @@
             "National No",
             "Full Name"});
             this.cbFilterBy.Location = new System.Drawing.Point(135, 256);
+            this.cbFilterBy.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cbFilterBy.Name = "cbFilterBy";
             this.cbFilterBy.Size = new System.Drawing.Size(209, 24);
             this.cbFilterBy.TabIndex = 128;
@@ -174,7 +211,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1146, 693);
+            this.ClientSize = new System.Drawing.Size(1147, 693);
             this.Controls.Add(this.RecordsListDrivers);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.dgvListDrivers);
@@ -184,6 +221,7 @@
             this.Controls.Add(this.cbFilterBy);
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "ManageDriversForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "List Drivers";
@@ -192,6 +230,7 @@
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvListDrivers)).EndInit();
+            this.contextMenuStrip1.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -209,5 +248,8 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.ComboBox cbFilterBy;
+        private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
+        private System.Windows.Forms.ToolStripMenuItem showPersonInfoToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem shoToolStripMenuItem;
     }
 }

@@ -15,6 +15,7 @@ namespace DVLD.Applications.New_Local_Licenss.Controls
     {
         int _LocalDrivingLicenseApplicationID = -1;
 
+        int _LicenseID;
         clsLocalDrivingLicenseApplication LocalDrivingLicenseApplication;
 
         public int LocalDrivingLicenseApplicationID
@@ -28,9 +29,13 @@ namespace DVLD.Applications.New_Local_Licenss.Controls
 
         void _FileLocalDrivingLicenseApplicationInfo()
         {
+            _LicenseID = LocalDrivingLicenseApplication.GetActiveLicesID();
+
+            llShowLicneseInfo.Enabled = (_LicenseID != -1);
+
             labDrivingLicenseApplicationID.Text = LocalDrivingLicenseApplication.LocalDrivingLicesneApplicationID.ToString();
             labLicenseName.Text = clsLicenseClass.Find(LocalDrivingLicenseApplication.LicenseClassID).Name ;
-            //labPassedTest.Text =LocalDrivingLicenseApplication.GetPassedTestCount().ToString() + "/3";
+            labPassedTest.Text =LocalDrivingLicenseApplication.GetPassedTestCount().ToString() + "/3";
             usApplicationBasicInfo1.LoadApplicationInfo(LocalDrivingLicenseApplication.ApplicationID);
         
         }

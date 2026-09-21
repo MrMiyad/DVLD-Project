@@ -1,4 +1,5 @@
-﻿using DVLDBusinessLayer;
+﻿using DVLD.Tests;
+using DVLDBusinessLayer;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -229,6 +230,27 @@ namespace DVLD.Applications.New_Local_Licenss
             }
 
 
+        }
+
+        private void schedulvisiontestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int LocalLicenseApplicationID = (int)dgvListLocalDrivingLicenseApplication.CurrentRow.Cells[0].Value;
+            ListTestAppointmentForm frm = new ListTestAppointmentForm(LocalLicenseApplicationID,clsTestType.enTestType.VisionTest);
+            frm.Show();
+        }
+
+        private void scheduleWrittenTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int LocalLicenseApplicationID = (int)dgvListLocalDrivingLicenseApplication.CurrentRow.Cells[0].Value;
+            ListTestAppointmentForm frm = new ListTestAppointmentForm(LocalLicenseApplicationID, clsTestType.enTestType.WrittenTest);
+            frm.Show();
+        }
+
+        private void scheduleStreetTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int LocalLicenseApplicationID = (int)dgvListLocalDrivingLicenseApplication.CurrentRow.Cells[0].Value;
+            ListTestAppointmentForm frm = new ListTestAppointmentForm(LocalLicenseApplicationID, clsTestType.enTestType.StreetTest);
+            frm.Show();
         }
     }
 }

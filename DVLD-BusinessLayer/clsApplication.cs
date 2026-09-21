@@ -27,7 +27,7 @@ namespace DVLDBusinessLayer
 
         public int ApplicationTypeID { get; set; }
 
-        clsApplicationType ApplicationType { get; set; }
+        public clsApplicationType ApplicationType { get; set; }
 
         public enStatus Status {  get; set; }
 

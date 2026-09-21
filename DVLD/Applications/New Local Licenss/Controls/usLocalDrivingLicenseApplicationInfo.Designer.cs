@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.gbLocalLicenseApplication = new System.Windows.Forms.GroupBox();
-            this.LinkShowLicneseInfo = new System.Windows.Forms.LinkLabel();
+            this.llShowLicneseInfo = new System.Windows.Forms.LinkLabel();
             this.labPassedTest = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.labLicenseName = new System.Windows.Forms.Label();
@@ -42,7 +42,7 @@
             // 
             // gbLocalLicenseApplication
             // 
-            this.gbLocalLicenseApplication.Controls.Add(this.LinkShowLicneseInfo);
+            this.gbLocalLicenseApplication.Controls.Add(this.llShowLicneseInfo);
             this.gbLocalLicenseApplication.Controls.Add(this.labPassedTest);
             this.gbLocalLicenseApplication.Controls.Add(this.label4);
             this.gbLocalLicenseApplication.Controls.Add(this.labLicenseName);
@@ -57,15 +57,15 @@
             this.gbLocalLicenseApplication.TabStop = false;
             this.gbLocalLicenseApplication.Text = "Driving License Application Info";
             // 
-            // LinkShowLicneseInfo
+            // llShowLicneseInfo
             // 
-            this.LinkShowLicneseInfo.AutoSize = true;
-            this.LinkShowLicneseInfo.Location = new System.Drawing.Point(54, 98);
-            this.LinkShowLicneseInfo.Name = "LinkShowLicneseInfo";
-            this.LinkShowLicneseInfo.Size = new System.Drawing.Size(129, 18);
-            this.LinkShowLicneseInfo.TabIndex = 6;
-            this.LinkShowLicneseInfo.TabStop = true;
-            this.LinkShowLicneseInfo.Text = "Show Licnese Info";
+            this.llShowLicneseInfo.AutoSize = true;
+            this.llShowLicneseInfo.Location = new System.Drawing.Point(54, 98);
+            this.llShowLicneseInfo.Name = "llShowLicneseInfo";
+            this.llShowLicneseInfo.Size = new System.Drawing.Size(129, 18);
+            this.llShowLicneseInfo.TabIndex = 6;
+            this.llShowLicneseInfo.TabStop = true;
+            this.llShowLicneseInfo.Text = "Show Licnese Info";
             // 
             // labPassedTest
             // 
@@ -160,7 +160,7 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label labPassedTest;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.LinkLabel LinkShowLicneseInfo;
+        private System.Windows.Forms.LinkLabel llShowLicneseInfo;
         private usApplicationBasicInfo usApplicationBasicInfo1;
     }
 }

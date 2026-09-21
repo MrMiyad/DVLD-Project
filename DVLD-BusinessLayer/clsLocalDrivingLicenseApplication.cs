@@ -21,7 +21,11 @@ namespace DVLDBusinessLayer
 
         public string PersonFullName
         {
-            get { return base.PersonInfo.FullName; }
+            get {
+
+                return clsPerson.Find(this.PersonID).FullName;
+                
+            }
         }
 
         public clsLocalDrivingLicenseApplication()
@@ -171,14 +175,39 @@ namespace DVLDBusinessLayer
         {
             return true;
         }
-        //public byte GetPassedTestCount()
-        //{
-        //    return clsTest.GetPassedTestCount(this.LocalDrivingLicenseApplicationID);
-        //}
+        public byte GetPassedTestCount()
+        {
+            return clsTest.GetPassedTestCount(this.LocalDrivingLicesneApplicationID);
+        }
 
         public bool DoesPassTestType(clsTestType.enTestType TestTypeID)
         {
             return clsLocalDrivingLicensesApplicationData.DoesPassTestType(LocalDrivingLicesneApplicationID,(int)TestTypeID);
+        }
+
+        public byte TotalTrailPerTest(clsTestType.enTestType TestTypeID)
+        {
+            return clsLocalDrivingLicensesApplicationData.TotalTrialsPerTest(this.LocalDrivingLicesneApplicationID, (int)TestTypeID);
+        }
+
+        public bool DoesAttendTestType(clsTestType.enTestType TestTypeID)
+
+        {
+            return clsLocalDrivingLicensesApplicationData.DoesAttendTestType(this.LocalDrivingLicesneApplicationID, (int)TestTypeID);
+        }
+
+        public clsTest GetLastTestPerTestType(clsTestType.enTestType TestTypeID)
+        {
+            return clsTest.FindLastTestPerPersonAndLicenseClass(this.PersonID, this.LicenseClassID, TestTypeID);
+        }
+
+        public bool IsThereAnActiveScheduledTest(clsTestType.enTestType TestTypeID)
+        {
+            return clsLocalDrivingLicensesApplicationData.IsThereAnActiveScheduledTest(this.LocalDrivingLicesneApplicationID, (int)TestTypeID);
+        }
+        public static bool IsThereAnActiveScheduleTest(int LocalDrivingLicenseApplicationID, clsTestType.enTestType TestTypeID)
+        {
+            return clsLocalDrivingLicensesApplicationData.IsThereAnActiveScheduledTest(LocalDrivingLicenseApplicationID, (int)TestTypeID);
         }
 
         public bool IsLicenseIssued()

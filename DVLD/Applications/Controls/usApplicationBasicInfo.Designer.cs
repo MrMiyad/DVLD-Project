@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             this.ApplicationBasicInfo = new System.Windows.Forms.GroupBox();
+            this.lbApplicationType = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
             this.LinkViewPersonInfo = new System.Windows.Forms.LinkLabel();
             this.labCreatedByUser = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
@@ -49,6 +51,8 @@
             // 
             // ApplicationBasicInfo
             // 
+            this.ApplicationBasicInfo.Controls.Add(this.lbApplicationType);
+            this.ApplicationBasicInfo.Controls.Add(this.label2);
             this.ApplicationBasicInfo.Controls.Add(this.LinkViewPersonInfo);
             this.ApplicationBasicInfo.Controls.Add(this.labCreatedByUser);
             this.ApplicationBasicInfo.Controls.Add(this.label13);
@@ -65,13 +69,35 @@
             this.ApplicationBasicInfo.Controls.Add(this.labApplicationID);
             this.ApplicationBasicInfo.Controls.Add(this.label5);
             this.ApplicationBasicInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.ApplicationBasicInfo.Location = new System.Drawing.Point(3, 3);
+            this.ApplicationBasicInfo.Location = new System.Drawing.Point(3, 2);
+            this.ApplicationBasicInfo.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.ApplicationBasicInfo.Name = "ApplicationBasicInfo";
-            this.ApplicationBasicInfo.Size = new System.Drawing.Size(1060, 285);
+            this.ApplicationBasicInfo.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.ApplicationBasicInfo.Size = new System.Drawing.Size(1060, 286);
             this.ApplicationBasicInfo.TabIndex = 2;
             this.ApplicationBasicInfo.TabStop = false;
             this.ApplicationBasicInfo.Text = "Application Basic Info";
             this.ApplicationBasicInfo.Enter += new System.EventHandler(this.ApplicationBasicInfo_Enter);
+            // 
+            // lbApplicationType
+            // 
+            this.lbApplicationType.AutoSize = true;
+            this.lbApplicationType.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbApplicationType.Location = new System.Drawing.Point(163, 183);
+            this.lbApplicationType.Name = "lbApplicationType";
+            this.lbApplicationType.Size = new System.Drawing.Size(39, 20);
+            this.lbApplicationType.TabIndex = 21;
+            this.lbApplicationType.Text = "???";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(43, 183);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(55, 20);
+            this.label2.TabIndex = 20;
+            this.label2.Text = "Type:";
             // 
             // LinkViewPersonInfo
             // 
@@ -148,7 +174,7 @@
             // 
             this.labApplicant.AutoSize = true;
             this.labApplicant.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labApplicant.Location = new System.Drawing.Point(163, 187);
+            this.labApplicant.Location = new System.Drawing.Point(163, 223);
             this.labApplicant.Name = "labApplicant";
             this.labApplicant.Size = new System.Drawing.Size(39, 20);
             this.labApplicant.TabIndex = 13;
@@ -158,7 +184,7 @@
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(43, 187);
+            this.label8.Location = new System.Drawing.Point(43, 223);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(93, 20);
             this.label8.TabIndex = 12;
@@ -230,8 +256,9 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.Controls.Add(this.ApplicationBasicInfo);
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "usApplicationBasicInfo";
-            this.Size = new System.Drawing.Size(1066, 296);
+            this.Size = new System.Drawing.Size(1067, 295);
             this.Load += new System.EventHandler(this.usApplicationBasicInfo_Load);
             this.ApplicationBasicInfo.ResumeLayout(false);
             this.ApplicationBasicInfo.PerformLayout();
@@ -257,5 +284,7 @@
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label labApplicationID;
         private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label lbApplicationType;
+        private System.Windows.Forms.Label label2;
     }
 }

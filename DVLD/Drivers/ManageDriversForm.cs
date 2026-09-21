@@ -1,4 +1,5 @@
-﻿using DVLD_BusinessLayer;
+﻿using DVLD.People;
+using DVLD_BusinessLayer;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -29,25 +30,26 @@ namespace DVLD.Drivers
             cbFilterBy.SelectedIndex = 0;
             dtAllDrivers = clsDriver.GetAllDrivers();
             dgvListDrivers.DataSource = dtAllDrivers;
-            
-            dgvListDrivers.Columns[0].HeaderText = "Driver ID";
-            dgvListDrivers.Columns[0].Width = 80;
+            if (dtAllDrivers.Rows.Count > 0)
+            {
+                dgvListDrivers.Columns[0].HeaderText = "Driver ID";
+                dgvListDrivers.Columns[0].Width = 80;
 
-            dgvListDrivers.Columns[1].HeaderText = "Person ID";
-            dgvListDrivers.Columns[1].Width = 80;
-            
-            dgvListDrivers.Columns[2].HeaderText = "National No";
-            dgvListDrivers.Columns[2].Width = 80;
-           
-            dgvListDrivers.Columns[3].HeaderText = "Full Name";
-            dgvListDrivers.Columns[3].Width = 250;
-            
-            dgvListDrivers.Columns[4].HeaderText = "Date";
-            dgvListDrivers.Columns[4].Width = 130;
+                dgvListDrivers.Columns[1].HeaderText = "Person ID";
+                dgvListDrivers.Columns[1].Width = 80;
 
-            dgvListDrivers.Columns[5].HeaderText = "Active Licenses";
-            dgvListDrivers.Columns[5].Width = 80;
+                dgvListDrivers.Columns[2].HeaderText = "National No";
+                dgvListDrivers.Columns[2].Width = 80;
 
+                dgvListDrivers.Columns[3].HeaderText = "Full Name";
+                dgvListDrivers.Columns[3].Width = 250;
+
+                dgvListDrivers.Columns[4].HeaderText = "Date";
+                dgvListDrivers.Columns[4].Width = 130;
+
+                dgvListDrivers.Columns[5].HeaderText = "Active Licenses";
+                dgvListDrivers.Columns[5].Width = 80;
+            }
             RecordsListDrivers.Text = dgvListDrivers.RowCount.ToString();
         }
 
@@ -107,6 +109,12 @@ namespace DVLD.Drivers
                     e.Handled = true;
                 }
             }
+        }
+
+        private void showPersonInfoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            PersonDetailsForm frm = new PersonDetailsForm((int)dgvListDrivers.CurrentRow.Cells[1].Value);
+            frm.Show();
         }
     }
 }

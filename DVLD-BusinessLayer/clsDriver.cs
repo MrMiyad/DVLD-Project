@@ -46,7 +46,6 @@ namespace DVLD_BusinessLayer
 
         private bool _AddNewDriver()
         {
-            //call DataAccess Layer 
 
             this.DriverID = clsDriverData.AddNewDriver(PersonID, CreatedByUserID);
 
@@ -56,7 +55,6 @@ namespace DVLD_BusinessLayer
 
         private bool _UpdateDriver()
         {
-            //call DataAccess Layer 
 
             return clsDriverData.UpdateDriver(this.DriverID, this.PersonID, this.CreatedByUserID);
         }

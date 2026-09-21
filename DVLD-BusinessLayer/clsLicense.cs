@@ -176,7 +176,17 @@ namespace DVLD_BusinessLayer
         {
             return clsLicenseData.GetDriverLicenses(DriverID);
         }
-            
+
+        public Boolean IsLicenseExpired()
+        {
+            return (this.ExpirationDate < DateTime.Now);
+        }
+
+        public bool DeActiveCurrentLicense()
+        {
+            return clsLicenseData.DeactivateLicense(this.LicenseID);
+        }
+
         public static bool IsLiceneseExistByPersonID(int PersonID,int LicenseClassID)
         {
             return (GetActiveLicenseIDByPersonID(PersonID, LicenseClassID) != -1);
