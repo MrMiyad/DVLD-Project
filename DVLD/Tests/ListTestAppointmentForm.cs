@@ -118,6 +118,22 @@ namespace DVLD.Tests
             ListTestAppointmentForm_Load(null, null);
         }
 
+        private void takeTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int TestAppointmentID = ((int)dgvListAppointments.CurrentRow.Cells[0].Value);
 
+            ScheduleTakeTestForm scheduleTestForm = new ScheduleTakeTestForm(TestAppointmentID, _TestType);
+            scheduleTestForm.ShowDialog();
+            ListTestAppointmentForm_Load(null, null);
+        }
+
+        private void editScheduleTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int TestAppointmentID = ((int)dgvListAppointments.CurrentRow.Cells[0].Value);
+
+            SchedualTestForm scheduleTestForm = new SchedualTestForm(_LocalLicenseApplicationID, _TestType, TestAppointmentID);
+            scheduleTestForm.ShowDialog();
+            ListTestAppointmentForm_Load(null, null);
+        }
     }
 }

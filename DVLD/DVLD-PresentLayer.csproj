@@ -116,6 +116,7 @@
     <Compile Include="Drivers\ManageDriversForm.Designer.cs">
       <DependentUpon>ManageDriversForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Global Classes\clsFormat.cs" />
     <Compile Include="Global Classes\clsGlobal.cs" />
     <Compile Include="Global Classes\clsValidation.cs" />
     <Compile Include="Global Classes\util.cs" />
@@ -175,6 +176,12 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Tests\Controls\usScheduleRetakeTest.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Tests\Controls\usScheduleRetakeTest.Designer.cs">
+      <DependentUpon>usScheduleRetakeTest.cs</DependentUpon>
+    </Compile>
     <Compile Include="Tests\Controls\usScheduleTest.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -192,6 +199,12 @@
     </Compile>
     <Compile Include="Tests\SchedualTestForm.Designer.cs">
       <DependentUpon>SchedualTestForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Tests\ScheduleTakeTestForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Tests\ScheduleTakeTestForm.Designer.cs">
+      <DependentUpon>ScheduleTakeTestForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Tests\TestTypes\ManageTestTypesForm.cs">
       <SubType>Form</SubType>
@@ -296,6 +309,9 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="Tests\Controls\usScheduleRetakeTest.resx">
+      <DependentUpon>usScheduleRetakeTest.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Tests\Controls\usScheduleTest.resx">
       <DependentUpon>usScheduleTest.cs</DependentUpon>
     </EmbeddedResource>
@@ -304,6 +320,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Tests\SchedualTestForm.resx">
       <DependentUpon>SchedualTestForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Tests\ScheduleTakeTestForm.resx">
+      <DependentUpon>ScheduleTakeTestForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Tests\TestTypes\ManageTestTypesForm.resx">
       <DependentUpon>ManageTestTypesForm.cs</DependentUpon>
@@ -359,6 +378,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Resources\account_settings 64.png" />
+    <None Include="Resources\Test 32.png" />
+    <None Include="Resources\edit 323.png" />
     <None Include="Resources\Retake Test 32.png" />
     <None Include="Resources\edit 322.png" />
     <None Include="Resources\Vision 5122.png" />
