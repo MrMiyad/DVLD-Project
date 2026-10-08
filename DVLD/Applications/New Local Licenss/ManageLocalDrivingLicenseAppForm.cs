@@ -1,4 +1,7 @@
-﻿using DVLD.Tests;
+﻿using DVLD.License;
+using DVLD.License.Local_License;
+using DVLD.Tests;
+using DVLD_BusinessLayer;
 using DVLDBusinessLayer;
 using System;
 using System.Collections.Generic;
@@ -167,6 +170,7 @@ namespace DVLD.Applications.New_Local_Licenss
                     MessageBox.Show("Failed to delete application.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
+
         }
 
         private void cancelApplicationsToolStripMenuItem_Click(object sender, EventArgs e)
@@ -190,6 +194,7 @@ namespace DVLD.Applications.New_Local_Licenss
                     MessageBox.Show("Failed to cancel application.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
+
         }
 
         private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
@@ -226,7 +231,7 @@ namespace DVLD.Applications.New_Local_Licenss
 
                 scheduleWrittenTestToolStripMenuItem.Enabled = PassedVisionTest && !PassedWrittingTest;
 
-                scheduleStreetTestToolStripMenuItem.Enabled = PassedStreetTest && PassedWrittingTest && !PassedStreetTest;
+                scheduleStreetTestToolStripMenuItem.Enabled = PassedVisionTest && PassedWrittingTest && !PassedStreetTest;
             }
 
 
@@ -237,6 +242,8 @@ namespace DVLD.Applications.New_Local_Licenss
             int LocalLicenseApplicationID = (int)dgvListLocalDrivingLicenseApplication.CurrentRow.Cells[0].Value;
             ListTestAppointmentForm frm = new ListTestAppointmentForm(LocalLicenseApplicationID,clsTestType.enTestType.VisionTest);
             frm.Show();
+            ManageLocalDrivingLicenseAppForm_Load(null, null);
+
         }
 
         private void scheduleWrittenTestToolStripMenuItem_Click(object sender, EventArgs e)
@@ -244,6 +251,8 @@ namespace DVLD.Applications.New_Local_Licenss
             int LocalLicenseApplicationID = (int)dgvListLocalDrivingLicenseApplication.CurrentRow.Cells[0].Value;
             ListTestAppointmentForm frm = new ListTestAppointmentForm(LocalLicenseApplicationID, clsTestType.enTestType.WrittenTest);
             frm.Show();
+            ManageLocalDrivingLicenseAppForm_Load(null, null);
+
         }
 
         private void scheduleStreetTestToolStripMenuItem_Click(object sender, EventArgs e)
@@ -251,6 +260,36 @@ namespace DVLD.Applications.New_Local_Licenss
             int LocalLicenseApplicationID = (int)dgvListLocalDrivingLicenseApplication.CurrentRow.Cells[0].Value;
             ListTestAppointmentForm frm = new ListTestAppointmentForm(LocalLicenseApplicationID, clsTestType.enTestType.StreetTest);
             frm.Show();
+            ManageLocalDrivingLicenseAppForm_Load(null, null);
+
+        }
+
+        private void issueDrivingLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int LocalLicenseApplicationID = (int)dgvListLocalDrivingLicenseApplication.CurrentRow.Cells[0].Value;
+            IssueDriverLicenseFirstTimeForm frm = new IssueDriverLicenseFirstTimeForm(LocalLicenseApplicationID);
+            frm.Show();
+            ManageLocalDrivingLicenseAppForm_Load(null, null);
+        }
+
+        private void showLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int LocalDrivingLicenseApplicationID = (int)dgvListLocalDrivingLicenseApplication.CurrentRow.Cells[0].Value;
+
+            int LicenseID = clsLocalDrivingLicenseApplication.FindByLocalDrivingLicesneApplicationID(LocalDrivingLicenseApplicationID).GetActiveLicenseID();
+
+
+            ShowDrivingLicenseInfo frm = new ShowDrivingLicenseInfo(LicenseID);
+            frm.Show();
+        }
+
+        private void showPersonLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int PersonID = clsLocalDrivingLicenseApplication.FindByLocalDrivingLicesneApplicationID( (int)dgvListLocalDrivingLicenseApplication.CurrentRow.Cells[0].Value).PersonID;
+            
+            ShowPersonLicensesHistoryForm frm = new ShowPersonLicensesHistoryForm(PersonID);
+            frm.Show();
+
         }
     }
 }

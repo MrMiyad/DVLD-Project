@@ -208,20 +208,20 @@ namespace DVLD_DataAccess
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"INSERT INTO dbo.DetainedLicenses
+            string query = @"INSERT INTO DetainedLicenses
                                (LicenseID,
                                DetainDate,
                                FineFees,
                                CreatedByUserID,
-                               IsReleased
+                                IsReleased
                                )
                             VALUES
                                (@LicenseID,
                                @DetainDate, 
                                @FineFees, 
                                @CreatedByUserID,
-                               0
-                             );
+                                @IsReleased   
+                                );
                             
                             SELECT SCOPE_IDENTITY();";
 
@@ -231,6 +231,7 @@ namespace DVLD_DataAccess
             command.Parameters.AddWithValue("@DetainDate", DetainDate);
             command.Parameters.AddWithValue("@FineFees", FineFees);
             command.Parameters.AddWithValue("@CreatedByUserID", CreatedByUserID);
+            command.Parameters.AddWithValue("@IsReleased", false);
 
             try
             {
@@ -345,5 +346,39 @@ namespace DVLD_DataAccess
             ;
 
         }
-    }
+
+        public static bool ReleaseDetainedLicense(int DetainID, int ReleasedByUserID, int ReleaseApplicationID)
+        {
+            int rowsAffected = 0;
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            string query = @"UPDATE DetainedLicenses
+                              SET IsReleased = 1,
+                                  ReleaseDate = @ReleaseDate,
+                                  ReleasedByUserID = @ReleasedByUserID,
+                                  ReleaseApplicationID = @ReleaseApplicationID
+                              WHERE DetainID=@DetainID;";
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@DetainID", DetainID);
+            command.Parameters.AddWithValue("@ReleaseDate", DateTime.Now);
+            command.Parameters.AddWithValue("@ReleasedByUserID", ReleasedByUserID);
+            command.Parameters.AddWithValue("@ReleaseApplicationID", ReleaseApplicationID);
+
+            try
+            {
+                connection.Open();
+                rowsAffected = command.ExecuteNonQuery();
+            }
+            catch (Exception)
+            {
+
+                return false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return (rowsAffected > 0);
+
+        }
+        }
 }

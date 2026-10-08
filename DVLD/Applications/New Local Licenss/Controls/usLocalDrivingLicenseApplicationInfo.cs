@@ -29,7 +29,7 @@ namespace DVLD.Applications.New_Local_Licenss.Controls
 
         void _FileLocalDrivingLicenseApplicationInfo()
         {
-            _LicenseID = LocalDrivingLicenseApplication.GetActiveLicesID();
+            _LicenseID = LocalDrivingLicenseApplication.GetActiveLicenseID();
 
             llShowLicneseInfo.Enabled = (_LicenseID != -1);
 

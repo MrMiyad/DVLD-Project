@@ -53,8 +53,9 @@
             // 
             this.usScheduleTest1.BackColor = System.Drawing.Color.White;
             this.usScheduleTest1.Location = new System.Drawing.Point(1, 4);
+            this.usScheduleTest1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.usScheduleTest1.Name = "usScheduleTest1";
-            this.usScheduleTest1.Size = new System.Drawing.Size(573, 755);
+            this.usScheduleTest1.Size = new System.Drawing.Size(590, 755);
             this.usScheduleTest1.TabIndex = 125;
             this.usScheduleTest1.TestTypeID = DVLDBusinessLayer.clsTestType.enTestType.VisionTest;
             // 
@@ -62,8 +63,9 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSize = true;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(577, 822);
+            this.ClientSize = new System.Drawing.Size(597, 822);
             this.Controls.Add(this.usScheduleTest1);
             this.Controls.Add(this.btnClose);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;

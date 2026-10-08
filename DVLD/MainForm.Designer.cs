@@ -46,6 +46,9 @@
             this.internationalDrivingLicenseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
             this.manageApplicatonToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.manageDetainedLicesneToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.detainLicenseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.releaseDetainedLicenseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.manageApplicationsTypesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.manageTestTypesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuPeople = new System.Windows.Forms.ToolStripMenuItem();
@@ -132,6 +135,7 @@
             this.internationalLicenseToolStripMenuItem.Name = "internationalLicenseToolStripMenuItem";
             this.internationalLicenseToolStripMenuItem.Size = new System.Drawing.Size(372, 40);
             this.internationalLicenseToolStripMenuItem.Text = "International License";
+            this.internationalLicenseToolStripMenuItem.Click += new System.EventHandler(this.internationalLicenseToolStripMenuItem_Click);
             // 
             // toolStripSeparator1
             // 
@@ -143,6 +147,7 @@
             this.renewDrivingLicenseToolStripMenuItem.Name = "renewDrivingLicenseToolStripMenuItem";
             this.renewDrivingLicenseToolStripMenuItem.Size = new System.Drawing.Size(651, 40);
             this.renewDrivingLicenseToolStripMenuItem.Text = "Renew Driving License";
+            this.renewDrivingLicenseToolStripMenuItem.Click += new System.EventHandler(this.renewDrivingLicenseToolStripMenuItem_Click);
             // 
             // toolStripSeparator2
             // 
@@ -154,18 +159,21 @@
             this.replacToolStripMenuItem.Name = "replacToolStripMenuItem";
             this.replacToolStripMenuItem.Size = new System.Drawing.Size(651, 40);
             this.replacToolStripMenuItem.Text = "Replacement  for Lost or Damaged License";
+            this.replacToolStripMenuItem.Click += new System.EventHandler(this.replacToolStripMenuItem_Click);
             // 
             // releaseDetainedToolStripMenuItem
             // 
             this.releaseDetainedToolStripMenuItem.Name = "releaseDetainedToolStripMenuItem";
             this.releaseDetainedToolStripMenuItem.Size = new System.Drawing.Size(651, 40);
             this.releaseDetainedToolStripMenuItem.Text = "Release Detained Driving License";
+            this.releaseDetainedToolStripMenuItem.Click += new System.EventHandler(this.releaseDetainedToolStripMenuItem_Click);
             // 
             // detakeLicenseToolStripMenuItem
             // 
             this.detakeLicenseToolStripMenuItem.Name = "detakeLicenseToolStripMenuItem";
             this.detakeLicenseToolStripMenuItem.Size = new System.Drawing.Size(651, 40);
             this.detakeLicenseToolStripMenuItem.Text = "Detake License";
+            this.detakeLicenseToolStripMenuItem.Click += new System.EventHandler(this.detakeLicenseToolStripMenuItem_Click);
             // 
             // asdfasdfToolStripMenuItem
             // 
@@ -197,6 +205,7 @@
             this.internationalDrivingLicenseToolStripMenuItem.Name = "internationalDrivingLicenseToolStripMenuItem";
             this.internationalDrivingLicenseToolStripMenuItem.Size = new System.Drawing.Size(542, 40);
             this.internationalDrivingLicenseToolStripMenuItem.Text = "International Driving License";
+            this.internationalDrivingLicenseToolStripMenuItem.Click += new System.EventHandler(this.internationalDrivingLicenseToolStripMenuItem_Click);
             // 
             // toolStripSeparator3
             // 
@@ -205,10 +214,35 @@
             // 
             // manageApplicatonToolStripMenuItem
             // 
+            this.manageApplicatonToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.manageDetainedLicesneToolStripMenuItem,
+            this.detainLicenseToolStripMenuItem,
+            this.releaseDetainedLicenseToolStripMenuItem});
             this.manageApplicatonToolStripMenuItem.Image = global::DVLD.Properties.Resources.Manage_Applications_32;
             this.manageApplicatonToolStripMenuItem.Name = "manageApplicatonToolStripMenuItem";
             this.manageApplicatonToolStripMenuItem.Size = new System.Drawing.Size(461, 40);
-            this.manageApplicatonToolStripMenuItem.Text = "Detained Licenses";
+            this.manageApplicatonToolStripMenuItem.Text = "Detain Licenses";
+            // 
+            // manageDetainedLicesneToolStripMenuItem
+            // 
+            this.manageDetainedLicesneToolStripMenuItem.Name = "manageDetainedLicesneToolStripMenuItem";
+            this.manageDetainedLicesneToolStripMenuItem.Size = new System.Drawing.Size(433, 40);
+            this.manageDetainedLicesneToolStripMenuItem.Text = "Manage Detained Licesne";
+            this.manageDetainedLicesneToolStripMenuItem.Click += new System.EventHandler(this.manageDetainedLicesneToolStripMenuItem_Click);
+            // 
+            // detainLicenseToolStripMenuItem
+            // 
+            this.detainLicenseToolStripMenuItem.Name = "detainLicenseToolStripMenuItem";
+            this.detainLicenseToolStripMenuItem.Size = new System.Drawing.Size(433, 40);
+            this.detainLicenseToolStripMenuItem.Text = "Detain License";
+            this.detainLicenseToolStripMenuItem.Click += new System.EventHandler(this.detainLicenseToolStripMenuItem_Click);
+            // 
+            // releaseDetainedLicenseToolStripMenuItem
+            // 
+            this.releaseDetainedLicenseToolStripMenuItem.Name = "releaseDetainedLicenseToolStripMenuItem";
+            this.releaseDetainedLicenseToolStripMenuItem.Size = new System.Drawing.Size(433, 40);
+            this.releaseDetainedLicenseToolStripMenuItem.Text = "Release Detained License";
+            this.releaseDetainedLicenseToolStripMenuItem.Click += new System.EventHandler(this.releaseDetainedLicenseToolStripMenuItem_Click);
             // 
             // manageApplicationsTypesToolStripMenuItem
             // 
@@ -305,6 +339,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSize = true;
             this.BackColor = System.Drawing.Color.White;
             this.BackgroundImage = global::DVLD.Properties.Resources.DVLD_Logo2;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
@@ -353,5 +388,8 @@
         private System.Windows.Forms.ToolStripMenuItem currentUserInfoToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem changePasswordToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem signOutToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem manageDetainedLicesneToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem detainLicenseToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem releaseDetainedLicenseToolStripMenuItem;
     }
 }

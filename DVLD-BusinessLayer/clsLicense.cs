@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -27,6 +28,7 @@ namespace DVLD_BusinessLayer
         public string Notes { set; get; }
         public float PaidFees { set; get; }
         public bool IsActive { set; get; }
+
         public enIssueReason IssueReason { set; get; }
         public string IssueReasonText
         {
@@ -182,7 +184,7 @@ namespace DVLD_BusinessLayer
             return (this.ExpirationDate < DateTime.Now);
         }
 
-        public bool DeActiveCurrentLicense()
+        public bool DeactivateCurrentLicense()
         {
             return clsLicenseData.DeactivateLicense(this.LicenseID);
         }
@@ -191,6 +193,131 @@ namespace DVLD_BusinessLayer
         {
             return (GetActiveLicenseIDByPersonID(PersonID, LicenseClassID) != -1);
         }
+
+        public clsLicense RenewLicense(string Note,int CreatedByUserID)
+        {
+
+            clsApplication Application = new clsApplication();
+
+            Application.PersonID = this.DriverInfo.PersonID;
+            Application.ApplicationDate = DateTime.Now;
+            Application.ApplicationTypeID = (int)clsApplication.enApplicationType.NewDrivingLicense;
+            Application.Status = clsApplication.enStatus.Completed;
+            Application.PaidFees = clsApplicationType.Find((int)clsApplication.enApplicationType.NewDrivingLicense).Fees;
+            Application.LastStatusDate = DateTime.Now;
+            Application.CreatedByUserID = CreatedByUserID;
+
+            if (!Application.Save())
+            {
+                return null;
+            }
+
+            clsLicense NewLicense = new clsLicense();
+
+            NewLicense.ApplicationID = ApplicationID;
+            NewLicense.DriverID = this.DriverID;
+            NewLicense.CreatedByUserID = CreatedByUserID;
+            NewLicense.LicenseClass = this.LicenseClass;
+            NewLicense.IssueDate = DateTime.Now;
+
+            int DefaultValidityLength = this.LicenseClassIfo.DefaultValidityLength;
+            NewLicense.ExpirationDate = DateTime.Now.AddYears(DefaultValidityLength);
+            NewLicense.PaidFees = this.LicenseClassIfo.Fees;
+            NewLicense.IsActive = true;
+            NewLicense.IssueReason = clsLicense.enIssueReason.Renew;
+            NewLicense.CreatedByUserID = CreatedByUserID;
+
+            if (!NewLicense.Save())
+            {
+                return null;
+            }
+            DeactivateCurrentLicense();
+
+            return NewLicense;
+        }
+
+        public clsLicense   ReplacementLicense(enIssueReason IssueReason,int CreatedByUserID)
+        {
+            clsApplication Application = new clsApplication();
+
+            Application.CreatedByUserID = CreatedByUserID;
+            Application.PersonID = this.DriverInfo.PersonID;
+            Application.ApplicationDate = DateTime.Now;
+            Application.ApplicationTypeID =IssueReason == enIssueReason.DamagedReplacement ? (int)clsApplication.enApplicationType.ReplaceDamagedDrivingLicense :
+            (int)clsApplication.enApplicationType.ReplaceLostDrivingLicense;
+            Application.PaidFees = clsApplicationType.Find(Application.ApplicationTypeID).Fees;
+            Application.Status = clsApplication.enStatus.Completed;
+            Application.LastStatusDate = DateTime.Now;
+
+            if (!Application.Save())
+            {
+                return null;
+            }
+
+            clsLicense NewLicense = new clsLicense();
+            NewLicense.ApplicationID = ApplicationID;
+            NewLicense.CreatedByUserID = CreatedByUserID;
+            NewLicense.DriverID = this.DriverID;
+            NewLicense.ExpirationDate = this.ExpirationDate;
+            NewLicense.IssueDate = DateTime.Now;
+            NewLicense.IssueReason = IssueReason;
+            NewLicense.LicenseClass = this.LicenseClass;
+            NewLicense.Notes = this.Notes;
+            NewLicense.PaidFees = 0;
+            NewLicense.IsActive = true;
+
+            if (!NewLicense.Save())
+            {
+                return null;
+            }
+
+            DeactivateCurrentLicense();
+
+            return NewLicense;
+
+        }
+
+        public int Detain(float FineFees, int CreatedByUserID)
+        {
+
+            clsDetainedLicense detainLicense = new clsDetainedLicense();
+            detainLicense.CreatedByUserID = CreatedByUserID;
+            detainLicense.DetainDate = DateTime.Now;
+            detainLicense.FineFees = FineFees;
+            detainLicense.LicenseID = this.LicenseID;
+
+            if (!detainLicense.Save())
+            {
+                return -1;
+            }
+            else
+            {
+                return detainLicense.DetainID;
+            }
+        }
+
+        public bool ReleaseDetainedLicense(int CreatedUserID,ref int ApplicationID)
+        {
+            clsApplication Application = new clsApplication();
+            Application.ApplicationDate = DateTime.Now;
+            Application.ApplicationTypeID = (int)clsApplication.enApplicationType.ReleaseDetainedDrivingLicsense;
+            Application.CreatedByUserID = CreatedUserID;
+            Application.Status = clsApplication.enStatus.Completed;
+            Application.LastStatusDate = DateTime.Now;
+            Application.PaidFees = clsApplicationType.Find((int)clsApplication.enApplicationType.ReleaseDetainedDrivingLicsense).Fees;
+            Application.PersonID = this.DriverInfo.PersonID;
+
+            if (!Application.Save())
+            {
+                ApplicationID = -1;
+                return false;
+            }
+            ApplicationID = Application.ApplicationID;
+
+            bool result = this.DetainedInfo.ReleaseDetainedLicense(CreatedUserID, ApplicationID);
+            return result;
+        }
+
 
         public static int GetActiveLicenseIDByPersonID(int PersonID, int LicenseClassID)
         {

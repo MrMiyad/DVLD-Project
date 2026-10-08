@@ -143,10 +143,11 @@
             // 
             // shoToolStripMenuItem
             // 
-            this.shoToolStripMenuItem.Image = global::DVLD.Properties.Resources.PersonDetails_32;
+            this.shoToolStripMenuItem.Image = global::DVLD.Properties.Resources.License_View_32;
             this.shoToolStripMenuItem.Name = "shoToolStripMenuItem";
             this.shoToolStripMenuItem.Size = new System.Drawing.Size(268, 26);
             this.shoToolStripMenuItem.Text = "Show Person License History";
+            this.shoToolStripMenuItem.Click += new System.EventHandler(this.shoToolStripMenuItem_Click);
             // 
             // txtFilter
             // 
@@ -210,6 +211,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSize = true;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(1147, 693);
             this.Controls.Add(this.RecordsListDrivers);

@@ -173,7 +173,7 @@ namespace DVLD.Tests.Controls
                     return true;
                    
                 case clsTestType.enTestType.WrittenTest:
-                    if (!_LocalDrivingLicenseApplication.DoesPassTestType(clsTestType.enTestType.WrittenTest))
+                    if (!_LocalDrivingLicenseApplication.DoesPassTestType(clsTestType.enTestType.VisionTest))
                     {
                         labMessageUser.Text = "Person has not passed the Written Test, cannot schedule Street Test!";
                         labMessageUser.Enabled = true;
@@ -187,12 +187,12 @@ namespace DVLD.Tests.Controls
                         btnSave.Enabled = true;
                         dtpDate.Enabled = true;
                     }
-                    
-                    break;
+
+                    return true;
 
 
                 case clsTestType.enTestType.StreetTest:
-                    if (!_LocalDrivingLicenseApplication.DoesPassTestType(clsTestType.enTestType.StreetTest))
+                    if (!_LocalDrivingLicenseApplication.DoesPassTestType(clsTestType.enTestType.WrittenTest))
                     {
                         labMessageUser.Text = "Person has not passed the Street Test, cannot schedule Street Test!";
                         labMessageUser.Enabled = true;
@@ -206,7 +206,7 @@ namespace DVLD.Tests.Controls
                         btnSave.Enabled = true;
                         dtpDate.Enabled = true;
                     }
-                    break;
+                    return true;
 
             }
 

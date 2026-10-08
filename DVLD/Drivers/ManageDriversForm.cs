@@ -1,4 +1,5 @@
-﻿using DVLD.People;
+﻿using DVLD.License;
+using DVLD.People;
 using DVLD_BusinessLayer;
 using System;
 using System.Collections.Generic;
@@ -114,6 +115,12 @@ namespace DVLD.Drivers
         private void showPersonInfoToolStripMenuItem_Click(object sender, EventArgs e)
         {
             PersonDetailsForm frm = new PersonDetailsForm((int)dgvListDrivers.CurrentRow.Cells[1].Value);
+            frm.Show();
+        }
+
+        private void shoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowPersonLicensesHistoryForm frm = new ShowPersonLicensesHistoryForm((int)dgvListDrivers.CurrentRow.Cells[1].Value);
             frm.Show();
         }
     }

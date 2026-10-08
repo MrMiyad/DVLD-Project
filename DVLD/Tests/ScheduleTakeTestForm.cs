@@ -75,12 +75,18 @@ namespace DVLD.Tests
                 {
                     MessageBox.Show("Test result saved successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     btnSave.Enabled = false;
+                    this.Close();
                 }
                 else
                 {
                     MessageBox.Show("Failed to save test result.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

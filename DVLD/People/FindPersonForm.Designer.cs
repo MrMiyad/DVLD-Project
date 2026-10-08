@@ -37,8 +37,11 @@
             // 
             // usFilterPersonInfo1
             // 
+            this.usFilterPersonInfo1.BackColor = System.Drawing.Color.White;
+            this.usFilterPersonInfo1.FilterEnabled = true;
             this.usFilterPersonInfo1.Location = new System.Drawing.Point(13, 115);
             this.usFilterPersonInfo1.Name = "usFilterPersonInfo1";
+            this.usFilterPersonInfo1.ShowAddPerson = true;
             this.usFilterPersonInfo1.Size = new System.Drawing.Size(998, 470);
             this.usFilterPersonInfo1.TabIndex = 0;
             // 
@@ -83,6 +86,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSize = true;
             this.ClientSize = new System.Drawing.Size(1025, 652);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.panel1);

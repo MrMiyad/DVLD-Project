@@ -212,15 +212,66 @@ namespace DVLDBusinessLayer
 
         public bool IsLicenseIssued()
         {
-            return (GetActiveLicesID() != -1);
+            return (GetActiveLicenseID() != -1);
         }
 
-        public int GetActiveLicesID()
+        public int GetActiveLicenseID()
         {
             return clsLicense.GetActiveLicenseIDByPersonID(this.PersonID, this.LicenseClassID);
         }
 
+        public bool PassedAllTest()
+        {
+            return clsTest.PassedAllTests(this.LocalDrivingLicesneApplicationID);
+        }
 
+        public int IssuLicenseForFirstTime(string Notes, int CreatedByUserID)
+        {
+            int DriverID = -1;
 
+            clsDriver Driver = clsDriver.FindByPersonID(this.PersonID);
+
+            if (Driver == null)
+            {
+                Driver = new clsDriver();
+                Driver.PersonID = this.PersonID;
+                Driver.CreatedByUserID = this.CreatedByUserID;
+
+                if (Driver.Save())
+                {
+                    DriverID = Driver.DriverID;
+
+                }
+                else
+                {
+                    return -1;
+                }
+            }
+            else
+            {
+                DriverID = Driver.DriverID;
+            }
+
+            clsLicense NewLicense = new clsLicense();
+            NewLicense.ApplicationID= this.ApplicationID;
+            NewLicense.LicenseClass = this.LicenseClassID;
+            NewLicense.IssueDate = DateTime.Now;
+            NewLicense.ExpirationDate = DateTime.Now.AddYears(this.LicenseClass.DefaultValidityLength);
+            NewLicense.Notes= Notes;
+            NewLicense.DriverID = DriverID;
+            NewLicense.PaidFees = this.LicenseClass.Fees ;
+            NewLicense.IsActive = true;
+            NewLicense.IssueReason = clsLicense.enIssueReason.FirstTime;
+            NewLicense.CreatedByUserID = CreatedByUserID;
+
+            if (NewLicense.Save())
+            {
+                this.SetCompleted();
+                return NewLicense.LicenseID;
+                
+            }
+            else
+                return -1;
+        }
     }
 }

@@ -68,6 +68,18 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Applications\International license\ManageInternationalLicenseForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Applications\International license\ManageInternationalLicenseForm.Designer.cs">
+      <DependentUpon>ManageInternationalLicenseForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Applications\International license\NewInternationalLicenseApplicationForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Applications\International license\NewInternationalLicenseApplicationForm.Designer.cs">
+      <DependentUpon>NewInternationalLicenseApplicationForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Applications\New Local Licenss\Controls\usLocalDrivingLicenseApplicationInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -98,6 +110,18 @@
     <Compile Include="Applications\Controls\usApplicationBasicInfo.Designer.cs">
       <DependentUpon>usApplicationBasicInfo.cs</DependentUpon>
     </Compile>
+    <Compile Include="Applications\Renew Local License\RenewLocalDrivingLicenseApplicationForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Applications\Renew Local License\RenewLocalDrivingLicenseApplicationForm.Designer.cs">
+      <DependentUpon>RenewLocalDrivingLicenseApplicationForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Applications\Replacement For Damage  Local License\ReplacementLocalDrivingLicenseApplicationForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Applications\Replacement For Damage  Local License\ReplacementLocalDrivingLicenseApplicationForm.Designer.cs">
+      <DependentUpon>ReplacementLocalDrivingLicenseApplicationForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="ApplicationTypes\EditApplicationType.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -120,6 +144,72 @@
     <Compile Include="Global Classes\clsGlobal.cs" />
     <Compile Include="Global Classes\clsValidation.cs" />
     <Compile Include="Global Classes\util.cs" />
+    <Compile Include="License\Controls\usDriverLicense.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="License\Controls\usDriverLicense.Designer.cs">
+      <DependentUpon>usDriverLicense.cs</DependentUpon>
+    </Compile>
+    <Compile Include="License\Controls\usDriverLicenseInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="License\Controls\usDriverLicenseInfo.Designer.cs">
+      <DependentUpon>usDriverLicenseInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="License\Controls\usDrivingLicenseInfoWithFilter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="License\Controls\usDrivingLicenseInfoWithFilter.Designer.cs">
+      <DependentUpon>usDrivingLicenseInfoWithFilter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="License\Detain License\DetainLicenseApplicationForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="License\Detain License\DetainLicenseApplicationForm.Designer.cs">
+      <DependentUpon>DetainLicenseApplicationForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="License\Detain License\ManageDetainLicenseApplicationForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="License\Detain License\ManageDetainLicenseApplicationForm.Designer.cs">
+      <DependentUpon>ManageDetainLicenseApplicationForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="License\Detain License\ReleaseLicenseApplicationForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="License\Detain License\ReleaseLicenseApplicationForm.Designer.cs">
+      <DependentUpon>ReleaseLicenseApplicationForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="License\International License\Controls\usShowInternationalLicenseInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="License\International License\Controls\usShowInternationalLicenseInfo.Designer.cs">
+      <DependentUpon>usShowInternationalLicenseInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="License\International License\ShowInternationalLicenseIInfoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="License\International License\ShowInternationalLicenseIInfoForm.Designer.cs">
+      <DependentUpon>ShowInternationalLicenseIInfoForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="License\Local License\IssueDriverLicenseFirstTimeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="License\Local License\IssueDriverLicenseFirstTimeForm.Designer.cs">
+      <DependentUpon>IssueDriverLicenseFirstTimeForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="License\ShowDrivingLicenseInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="License\ShowDrivingLicenseInfo.Designer.cs">
+      <DependentUpon>ShowDrivingLicenseInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="License\ShowPersonLicensesHistoryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="License\ShowPersonLicensesHistoryForm.Designer.cs">
+      <DependentUpon>ShowPersonLicensesHistoryForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -248,6 +338,12 @@
     <Compile Include="Users\UserInfoForm.Designer.cs">
       <DependentUpon>UserInfoForm.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Applications\International license\ManageInternationalLicenseForm.resx">
+      <DependentUpon>ManageInternationalLicenseForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Applications\International license\NewInternationalLicenseApplicationForm.resx">
+      <DependentUpon>NewInternationalLicenseApplicationForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Applications\New Local Licenss\Controls\usLocalDrivingLicenseApplicationInfo.resx">
       <DependentUpon>usLocalDrivingLicenseApplicationInfo.cs</DependentUpon>
     </EmbeddedResource>
@@ -263,6 +359,12 @@
     <EmbeddedResource Include="Applications\Controls\usApplicationBasicInfo.resx">
       <DependentUpon>usApplicationBasicInfo.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Applications\Renew Local License\RenewLocalDrivingLicenseApplicationForm.resx">
+      <DependentUpon>RenewLocalDrivingLicenseApplicationForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Applications\Replacement For Damage  Local License\ReplacementLocalDrivingLicenseApplicationForm.resx">
+      <DependentUpon>ReplacementLocalDrivingLicenseApplicationForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ApplicationTypes\EditApplicationType.resx">
       <DependentUpon>EditApplicationType.cs</DependentUpon>
     </EmbeddedResource>
@@ -271,6 +373,39 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Drivers\ManageDriversForm.resx">
       <DependentUpon>ManageDriversForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="License\Controls\usDriverLicense.resx">
+      <DependentUpon>usDriverLicense.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="License\Controls\usDriverLicenseInfo.resx">
+      <DependentUpon>usDriverLicenseInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="License\Controls\usDrivingLicenseInfoWithFilter.resx">
+      <DependentUpon>usDrivingLicenseInfoWithFilter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="License\Detain License\DetainLicenseApplicationForm.resx">
+      <DependentUpon>DetainLicenseApplicationForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="License\Detain License\ManageDetainLicenseApplicationForm.resx">
+      <DependentUpon>ManageDetainLicenseApplicationForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="License\Detain License\ReleaseLicenseApplicationForm.resx">
+      <DependentUpon>ReleaseLicenseApplicationForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="License\International License\Controls\usShowInternationalLicenseInfo.resx">
+      <DependentUpon>usShowInternationalLicenseInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="License\International License\ShowInternationalLicenseIInfoForm.resx">
+      <DependentUpon>ShowInternationalLicenseIInfoForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="License\Local License\IssueDriverLicenseFirstTimeForm.resx">
+      <DependentUpon>IssueDriverLicenseFirstTimeForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="License\ShowDrivingLicenseInfo.resx">
+      <DependentUpon>ShowDrivingLicenseInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="License\ShowPersonLicensesHistoryForm.resx">
+      <DependentUpon>ShowPersonLicensesHistoryForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
@@ -378,6 +513,12 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Resources\account_settings 64.png" />
+    <None Include="Resources\Release Detained License 32.png" />
+    <None Include="Resources\Renew Driving License 32.png" />
+    <None Include="Resources\LicenseView 4001.png" />
+    <None Include="Resources\LicenseView 400.png" />
+    <None Include="Resources\License View 321.png" />
+    <None Include="Resources\IssueDrivingLicense 321.png" />
     <None Include="Resources\Test 32.png" />
     <None Include="Resources\edit 323.png" />
     <None Include="Resources\Retake Test 32.png" />
@@ -460,9 +601,12 @@
     <None Include="Resources\Delete 322.png" />
     <Content Include="Resources\Delete User 32.png" />
     <Content Include="Resources\Detain 32.png" />
+    <None Include="Resources\Detain 321.png" />
     <Content Include="Resources\Detain 512.png" />
     <Content Include="Resources\Detain 64.png" />
     <Content Include="Resources\Detained Driving License 32.png" />
+    <None Include="Resources\Detained Driving License 321.png" />
+    <None Include="Resources\Detained Driving License 322.png" />
     <Content Include="Resources\Driver License 48.png" />
     <None Include="Resources\Driver License 481.png" />
     <Content Include="Resources\Driver Main.png" />

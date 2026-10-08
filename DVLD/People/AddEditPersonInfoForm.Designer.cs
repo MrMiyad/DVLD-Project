@@ -33,6 +33,7 @@
             this.labTitle = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panelAddEditPersonInfo = new System.Windows.Forms.Panel();
+            this.label13 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
@@ -68,7 +69,6 @@
             this.errorProviderEmail = new System.Windows.Forms.ErrorProvider(this.components);
             this.errorProvider2 = new System.Windows.Forms.ErrorProvider(this.components);
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
-            this.label13 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panelAddEditPersonInfo.SuspendLayout();
@@ -147,6 +147,16 @@
             this.panelAddEditPersonInfo.Name = "panelAddEditPersonInfo";
             this.panelAddEditPersonInfo.Size = new System.Drawing.Size(912, 405);
             this.panelAddEditPersonInfo.TabIndex = 57;
+            // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.Font = new System.Drawing.Font("Microsoft PhagsPa", 12F, System.Drawing.FontStyle.Bold);
+            this.label13.Location = new System.Drawing.Point(19, 40);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(68, 26);
+            this.label13.TabIndex = 134;
+            this.label13.Text = "Name";
             // 
             // label12
             // 
@@ -492,20 +502,11 @@
             // 
             this.errorProvider1.ContainerControl = this;
             // 
-            // label13
-            // 
-            this.label13.AutoSize = true;
-            this.label13.Font = new System.Drawing.Font("Microsoft PhagsPa", 12F, System.Drawing.FontStyle.Bold);
-            this.label13.Location = new System.Drawing.Point(19, 40);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(68, 26);
-            this.label13.TabIndex = 134;
-            this.label13.Text = "Name";
-            // 
             // AddEditPersonInfoForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSize = true;
             this.ClientSize = new System.Drawing.Size(932, 556);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);

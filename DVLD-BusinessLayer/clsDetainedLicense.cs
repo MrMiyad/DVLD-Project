@@ -64,7 +64,7 @@ namespace DVLD_BusinessLayer
             this.ReleaseDate = ReleaseDate;
             this.ReleasedByUserID = ReleasedByUserID;
             this.ReleaseApplicationID = ReleaseApplicationID;
-            this.ReleasedByUserInfo = clsUser.FindByPersonID(this.ReleasedByUserID);
+            this.ReleasedByUserInfo = clsUser.FindByUserID(this.ReleasedByUserID);
             Mode = enMode.Update;
         }
 
@@ -166,5 +166,10 @@ namespace DVLD_BusinessLayer
             return clsDetainedLicenseData.IsLicenseDetained(LicenseID);
         }
 
+        public  bool ReleaseDetainedLicense( int ReleasedByUserID, int ReleaseApplicationID)
+        {
+            return clsDetainedLicenseData.ReleaseDetainedLicense(this.DetainID, ReleasedByUserID, ReleaseApplicationID);
+
+        }
     }
 }
