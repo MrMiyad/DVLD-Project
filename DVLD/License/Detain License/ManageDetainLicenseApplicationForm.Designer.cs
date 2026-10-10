@@ -130,8 +130,8 @@
             this.showPersonLiceseHistoryToolStripMenuItem,
             this.releaseDetainedLicenseToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(261, 108);
-            this.contextMenuStrip1.PaddingChanged += new System.EventHandler(this.contextMenuStrip1_PaddingChanged);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(261, 136);
+            this.contextMenuStrip1.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip1_Opening);
             // 
             // showPersonInfoToolStripMenuItem
             // 

@@ -194,11 +194,6 @@ namespace DVLD.License.Detain_License
             frm.ShowDialog();
         }
 
-        private void contextMenuStrip1_PaddingChanged(object sender, EventArgs e)
-        {
-            releaseDetainedLicenseToolStripMenuItem.Enabled = (bool)dgvListDetainReleaseLicense.CurrentRow.Cells[3].Value;
-        }
-
         private void releaseDetainedLicenseToolStripMenuItem_Click(object sender, EventArgs e)
         {
             int LicneseID = clsLicense.Find((int)dgvListDetainReleaseLicense.CurrentRow.Cells[1].Value).LicenseID;
@@ -212,6 +207,12 @@ namespace DVLD.License.Detain_License
             ReleaseLicenseApplicationForm frm = new ReleaseLicenseApplicationForm();
             frm.ShowDialog();
             ManageDetainLicenseApplicationForm_Load(null, null);
+        }
+
+        private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
+        {
+            releaseDetainedLicenseToolStripMenuItem.Enabled = (bool)dgvListDetainReleaseLicense.CurrentRow.Cells[3].Value;
+
         }
     }
 }
