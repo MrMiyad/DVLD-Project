@@ -30,25 +30,27 @@ namespace DVLD
             {
                 errorProvider1.SetError(btnLogin, null);
             }
-
-            clsUser User = clsUser.FindByUserNameAndPassword(txtUsername.Text.Trim(),txtPassword.Text.Trim());
+            string hashPassword = clsGlobal.ComputeHash(txtPassword.Text.Trim());
+            clsUser User = clsUser.FindByUserNameAndPassword(txtUsername.Text.Trim(), hashPassword);
 
             if (User != null)
             {
-                if (chkRemenberMe.Checked)
-                {
-                    clsGlobal.RememberUserNameAndPassword(txtUsername.Text.Trim(), txtPassword.Text.Trim());
-                }
-                else
-                {
-                    clsGlobal.RememberUserNameAndPassword("", "");
-
-                }
                 if (!User.IsActive)
                 {
                     txtUsername.Focus();
                     MessageBox.Show("Your accound is not Active, Contact Admin.", "In Active Account", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
+                }
+                if (chkRemenberMe.Checked)
+                {
+                    // clsGlobal.RememberUserNameAndPassword(txtUsername.Text.Trim(), txtPassword.Text.Trim());
+                    clsGlobal.WriteInRegister(txtUsername.Text.Trim(), hashPassword);
+
+                }
+                else
+                {
+                    //clsGlobal.RememberUserNameAndPassword("", "");
+                    clsGlobal.DeleteInRegister(txtUsername.Text.Trim());
                 }
 
                 clsGlobal.CurrentUser = User;
@@ -60,6 +62,7 @@ namespace DVLD
             {
                 txtUsername.Focus();
                 MessageBox.Show("Invalid username or password.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                clsGlobal.CreateEventLogForFailedLogin("Invalid username or password");
             }
             
         }
